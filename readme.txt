@@ -1,11 +1,10 @@
 === atec Debug ===
 Contributors: DocJoJo
-Donate link: https://www.paypal.com/paypalme/atecsystems/5eur
 Tags: Essential toolbox to debug a WordPress installation.
 Requires at least: 5.2
-Tested up to: 6.6.3
+Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,6 +54,9 @@ Privacy policy: https://atecplugins.com/privacy-policy/
 == Notes ==
 
 == Changelog ==
+
+= 1.1.3 [2024.11.02] =
+* wp-memory
 
 = 1.1.2 [2024.10.24] =
 * wp_config

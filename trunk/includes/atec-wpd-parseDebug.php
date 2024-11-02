@@ -23,7 +23,6 @@ if ($wp_filesystem->exists($debugPath))
 	else
 	{ 
 		$debug=$wp_filesystem->get_contents($debugPath);
-		// $debug	= preg_replace('/\[+[\d\-\w]+\s+[\d:]+\s+[A-Z]+\]+\s+/', '', $debug);
 		$debug	= strtr($debug,['PHP Parse error:  '=>'', 'PHP Fatal error:  '=>'', 'PHP Warning:  '=>'Error: ']);
 		$home	= get_home_path();
 		$home	= preg_replace('/\//','\/',$home);

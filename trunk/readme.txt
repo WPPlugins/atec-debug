@@ -1,11 +1,10 @@
 === atec Debug ===
 Contributors: DocJoJo
-Donate link: https://www.paypal.com/paypalme/atecsystems/5eur
 Tags: Essential toolbox to debug a WordPress installation.
 Requires at least: 5.2
-Tested up to: 6.6.3
+Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,39 +51,4 @@ Privacy policy: https://atecplugins.com/privacy-policy/
 8. All included .php files
 9. Config file (wp_config.php)
 
-== Notes ==
-
-== Changelog ==
-
-= 1.1.2 [2024.10.24] =
-* wp_config
-
-= 1.1.0 [2024.06.27] =
-* wp_config
-
-= 1.0.9 [2024.06.26] =
-* deploy
-
-= 1.0.7 [2024.06.02] =
-* bug fix, writing to wp_config.php
-
-= 1.0.6 [2024.04.06] =
-* text highlighting
-
-= 1.0.5 [2024.03.27] =
-* bug fix
-
-= 1.0.4 [2024.03.27] =
-* bug fix, new grid style
-
-= 1.0.3 [2024.03.27] =
-* debug, memory, repair, config tab
-
-= 1.0.2 [2024.03.25] =
-* bug fix hup13
-
-= 1.0.1 [2024.03.21] =
-* Custom log file
-
-= 1.0 [2024.03.19] =
-* Initial Release
+END

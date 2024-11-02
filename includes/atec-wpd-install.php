@@ -5,7 +5,7 @@ if (!defined('ATEC_INIT_INC')) require_once('atec-init.php');
 add_action('admin_menu', function() 
 { 
 	$str=WP_DEBUG?'WP_DEBUG':''; 
-	$str.=(defined('SAVEQUERIES') && SAVEQUERIES)?(($str!==''?'/':'SAVEQUERIES').''):'';
+	if ($str==='') $str=defined('SAVEQUERIES') && SAVEQUERIES?'SAVEQUERIES':'';
 	atec_wp_menu(__DIR__,'atec_wpd',$str!==''?'Debug':'<span title="'.$str.'">Debug</span>❗');
 });
 

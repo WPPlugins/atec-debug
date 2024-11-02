@@ -3,6 +3,13 @@ if (!defined( 'ABSPATH' )) { exit; }
 define('ATEC_TOOLS_INC',true);
 
 function atec_is_linux() { return (DIRECTORY_SEPARATOR=='/'); }
+function atec_fix_separator($str) 
+{ 
+	if (atec_is_linux()) return $str;
+	return str_replace('/',DIRECTORY_SEPARATOR,$str);
+}
+function atec_trailingslashit( $str ) { return rtrim($str,DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR; }
+
 function atec_replace_seperator(&$str) { $str=str_replace(DIRECTORY_SEPARATOR,'/',$str); }
 
 function atec_random_string($length,$lower=false) 
@@ -54,7 +61,7 @@ function atec_dash_class($icon,$class=''): string { return 'dashicons dashicons-
 
 function atec_check_license($licenseCode=null, $siteName=null)
 {
-	if (!class_exists('ATEC_pro')) @include_once('atec-pro.php');
+	if (!class_exists('ATEC_pro') && file_exists('atec-pro.php')) @include_once('atec-pro.php');
 	if (class_exists('ATEC_pro')) { return (new ATEC_pro)->atec_pro_check_license($licenseCode, $siteName); }
 	return false;
 }
@@ -288,7 +295,7 @@ function atec_missing_class_check($class=''): void
 	<div class="atec-badge atec-dilb" style="background:', esc_attr($bg) ,'">
 		<div class="atec-dilb" style="width:20px; margin-right:5px;"><span class="', esc_attr(atec_dash_class($icon)), '"></span></div>
 		<div class="atec-dilb atec-vam">A required class-file is missing – please ';
-		if (is_plugin_active('atec-debug/atec-debug.php')) echo 'use <a href="', esc_url(admin_url().'admin.php?page=atec_wpdp'), '">';
+		if (is_plugin_active('atec-cache-apcu/atec-cache-apcu.php')) echo 'use <a href="', esc_url(admin_url().'admin.php?page=atec_wpdp'), '">';
 		else echo 'download/activate <a href="https://atecplugins.com/WP-Plugins/atec-deploy.zip">';
 		echo 'atec-deploy</a> to install the PRO version of this plugin.
 		</div>
