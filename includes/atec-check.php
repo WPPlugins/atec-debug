@@ -80,6 +80,6 @@ function atec_input_password($args): void { atec_input_text($args,$type='passwor
 function atec_input_textarea($args): void
 {
 	$option = get_option($args['opt-name'],[]); $field=$args['name'];
-	echo '<textarea class="atec-fs-10" style="resize:both;" rows="3" cols="30" name="', esc_attr($args['opt-name']), '[', esc_attr($field), ']">', esc_textarea($option[$field]??''), '</textarea>';
+	echo '<textarea class="atec-fs-10" style="resize:both;" rows="2" cols="30" name="', esc_attr($args['opt-name']), '[', esc_attr($field), ']">', esc_textarea($option[$field]??''), '</textarea>';
 }
 ?>

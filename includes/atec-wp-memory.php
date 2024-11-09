@@ -34,7 +34,7 @@ class ATEC_wp_memory
 			preg_match('/([\d]+)\s?([\w]+)/', size_format($memLimit), $match2);
 			
 			
-			switch (PHP_OS_FAMILY)
+			switch (strtolower(PHP_OS_FAMILY))
 			{
 				case 'Darwin': $icon='apple'; break;
 				case 'Windows': $icon='windows'; break;

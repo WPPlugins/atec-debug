@@ -115,7 +115,7 @@ echo '
 		{ 
 			if (atec_pro_feature('`Cron´ lists all cron jobs with the option to selective delete')) 
 			{ 
-				@include_once('atec-wpd-parseCron-pro.php'); 
+				atec_include_if_exists(__DIR__,'atec-wpd-parseCron-pro.php');
 				if (class_exists('ATEC_wpd_parseCron')) new ATEC_wpd_parseCron($url, $nonce, $action); 
 				else atec_missing_class_check();
 			} 
@@ -123,13 +123,17 @@ echo '
 		elseif ($nav=='Includes') 
 		{ 
 			if (atec_pro_feature('`Included´ lists all php scripts included on current page'))
-			{ @include_once('atec-wpd-parseIncludes-pro.php'); atec_missing_class_check('ATEC_wpd_included'); } 
+			{ 
+				atec_include_if_exists(__DIR__,'atec-wpd-parseIncludes-pro.php');
+				if (class_exists('ATEC_wpd_included')) new ATEC_wpd_included(); 
+				else atec_missing_class_check();
+			}	
 		}
 		elseif ($nav=='Queries') 
 		{ 
 			if (atec_pro_feature('`Queries´ enables SAVEQUERIES to capture and display all database queries on the last page called')) 
 			{ 
-				@include_once('atec-wpd-parseQueries-pro.php'); 
+				atec_include_if_exists(__DIR__,'atec-wpd-parseQueries-pro.php');
 				if (class_exists('ATEC_wpd_parseQueries')) new ATEC_wpd_parseQueries($status, $url, $nonce); 
 				else atec_missing_class_check();
 			} 
@@ -137,12 +141,20 @@ echo '
 		elseif ($nav=='Xdebug') 
 		{ 
 			if (atec_pro_feature('`Xdebug´ shows all information about the Xdebug extension')) 
-			{ @include_once('atec-wpd-Xdebug-pro.php'); atec_missing_class_check('ATEC_wpd_Xdebug'); } 
+			{ 
+				atec_include_if_exists(__DIR__,'atec-wpd-Xdebug-pro.php');
+				if (class_exists('ATEC_wpd_Xdebug')) new ATEC_wpd_Xdebug();
+				else atec_missing_class_check();
+			} 
 		}
 		elseif ($nav=='wp_config') 
 		{ 
 			if (atec_pro_feature('`WP-Config´ shows the content of the wordpress wp-config.php file')) 
-			{ @include_once('atec-parseWPconfig-pro.php'); atec_missing_class_check('ATEC_parseWPconfig'); } 
+			{ 
+				atec_include_if_exists(__DIR__,'atec-parseWPconfig-pro.php');
+				if (class_exists('ATEC_parseWPconfig')) new ATEC_parseWPconfig();
+				else atec_missing_class_check();
+			} 
 		}
 		elseif ($nav=='Memory') { require_once('atec-wpd-memory.php'); new ATEC_wpd_memory($memlimit, $url, $nonce); }
 		elseif ($nav=='Repair') { require_once('atec-wpd-repair.php'); new ATEC_wpd_repair($status, $url, $nonce); }
@@ -167,7 +179,7 @@ echo '
 									atec_checkbox_button_div($value,str_replace('WP_','',$value),$disabled,$status[$value],$url,'&action='.$value,$nonce);
     							}
   							}
-							echo '<div class="atec-mt-2">'; atec_nav_button($url,$nonce,'default','','Reset to default'); echo '</div>';
+							echo '<div class="atec-mt-2 atec-mr-10">'; atec_nav_button($url,$nonce,'default','','Reset to default'); echo '</div>';
 			  				atec_help('debug','Options');	
 							echo '
 							<div id="debug_help" class="atec-help atec-dn">

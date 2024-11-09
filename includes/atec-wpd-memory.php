@@ -38,7 +38,7 @@ echo '
 			  </tr>
 			</tbody>
 		  </table>
-		  <br>
+		  
 		  <a href="', esc_url($url),'/&action=defaultMemLimit&_wpnonce=',esc_attr($nonce),'"><button class="button button-secondary">Reset to default</button></a>
 	</div>
 </div>';

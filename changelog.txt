@@ -2,6 +2,9 @@
 
 == Changelog ==
 
+= 1.1.4 [2024.11.06] =
+* fix include_once
+
 = 1.1.3 [2024.11.02] =
 * wp-memory
 

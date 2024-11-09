@@ -6,7 +6,7 @@ add_action('admin_menu', function()
 { 
 	$str=WP_DEBUG?'WP_DEBUG':''; 
 	if ($str==='') $str=defined('SAVEQUERIES') && SAVEQUERIES?'SAVEQUERIES':'';
-	atec_wp_menu(__DIR__,'atec_wpd',$str!==''?'Debug':'<span title="'.$str.'">Debug</span>❗');
+	atec_wp_menu(__DIR__,'atec_wpd',$str===''?'Debug':'<span title="'.$str.'">Debug</span>❗');
 });
 
 function atec_wpd_admin_bar($wp_admin_bar): void
