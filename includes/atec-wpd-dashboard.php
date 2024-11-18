@@ -54,7 +54,7 @@ echo '
 		{
 			
 			if ($action=='defaultMemLimit') { $action='memlimit'; $memlimit='40M'; }
-			if ($action=='delete') $wp_filesystem->delete($debugPath);
+			if ($action=='delete') { $wp_filesystem->delete($debugPath); delete_option('atec_wpd_new_error'); }
 			else 
 			if (in_array($action, $arr) || $action=='memlimit' || $action=='default' || $action=='WP_AUTO_UPDATE_CORE')
 			{

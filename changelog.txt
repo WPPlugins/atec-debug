@@ -2,6 +2,9 @@
 
 == Changelog ==
 
+= 1.1.5 [2024.11.18] =
+* minor fixes
+
 = 1.1.4 [2024.11.06] =
 * fix include_once
 

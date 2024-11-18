@@ -2,6 +2,14 @@
 if (!defined( 'ABSPATH' )) { exit; }
 define('ATEC_TOOLS_INC',true);
 
+function atec_little_ext_box($ext)
+{
+	$enabled 	= extension_loaded(strtolower($ext));
+	$bg 			= $enabled?'#f0fff0':'#fff0f0';
+	echo '<span title="', esc_attr($ext), ' extension ', esc_attr($enabled?'enabled':'disabled'), '" style="height: 28px; background:', esc_attr($bg), '" class="atec-badge atec-dilb atec-mr-5"><strong>',
+	esc_attr($ext), '</strong></span>';
+}
+
 function atec_is_linux() { return (DIRECTORY_SEPARATOR=='/'); }
 function atec_fix_separator($str) 
 { 
@@ -108,6 +116,13 @@ function atec_license_banner($dir):void
 	</div>';
 }
 
+function atec_br($str)
+{
+	$c		= 0;
+	$ex 	= explode('<br>',$str);
+	foreach ($ex as $t) { $c++; echo esc_html($t).($c<count($ex)?'<br>':''); }
+}
+
 function atec_pro_feature($desc='',$small=false)
 { 
 	$licenseOk=atec_check_license()===true; 
@@ -125,8 +140,11 @@ function atec_pro_feature($desc='',$small=false)
 			<a class="atec-dilb atec-nodeco atec-blue" href="', esc_url($link), '">';
 			if ($small)
 			{
-				echo '<div class="atec-dilb atec-blue atec-badge atec-fs-12" style="background: #f9f9ff; border: solid 1px #dde; margin: 0; padding: 4px 5px;">
-				PRO feature - please upgrade for ', esc_attr($desc), '.
+				echo '
+				<div class="atec-dilb atec-blue atec-badge atec-fs-12" style="background: #f9f9ff; border: solid 1px #dde; margin: 0; padding: 4px 5px;">
+					<span style="padding-top: 0px;" class="', esc_attr(atec_dash_class('awards','atec-blue atec-fs-14')), '"></span>Upgrade to PRO version ';
+				atec_br($desc); echo '.';
+				echo '
 				</div>';
 				$desc='';
 			}
@@ -136,12 +154,13 @@ function atec_pro_feature($desc='',$small=false)
 		</div>';
 		if ($desc!=='') 
 		{
-			echo '<br><div class="atec-pro-box" style="background: #f9f9ff;"><h4 class="atec-mt-0">';
-			$ex 	= explode('<br>',$desc);
-			$c		= 0;
-			foreach ($ex as $t) { $c++; echo esc_html($t).($c<count($ex)?'<br>':''); }
-			if ($small) echo '.</div>';
-			else echo '.</h4></div>';
+			echo '
+			<br>
+			<div class="atec-pro-box" style="background: #f9f9ff;">
+			<h4 class="atec-mt-0">';
+				atec_br($desc); echo '.';
+			echo '
+			</h4></div>';
 		}
 		if ($break) echo '</div>';
 	}
@@ -242,7 +261,15 @@ function atec_readme_button_div($url, $nonce, $title): void
 function atec_table_header_tiny($tds,$id='',$class=''): void
 {
 	echo '<table ', (esc_attr($id!==''?" id=$id":'')) ,' class="atec-table atec-table-tiny atec-fit ', esc_attr($class), '"><thead><tr>';
-	foreach ($tds as $td) { echo '<th>', esc_attr($td), '</th>'; }
+	$reg = '/#([\-|\w]+)\s?(.*)/i';
+	foreach ($tds as $td) 
+	{ 
+		echo '<th>';
+		preg_match($reg, $td, $matches);
+		if (isset($matches[1])) echo '<span class="'.esc_attr(atec_dash_class($matches[1])).'"></span>';
+		else echo esc_attr($td);
+		echo '</th>'; 
+	}
 	echo '</tr></thead><tbody>';
 }
 
@@ -270,27 +297,30 @@ function atec_nav_button($url,$nonce,$action,$nav,$button,$primary=false,$simple
 	if (!$simple) echo '</div>';
 }
 
+function atec_nav_button_select_confirm($url,$nonce,$action,$nav,$button,$arr,$name): void
+{
+	echo '
+	<div class="alignleft atec-btn-bg" style="background: #f0f0f0;">
+		<input title="Confirm action" type="checkbox" onchange="const $btn=jQuery(this).parent().find(\'button\'); $btn.prop(\'disabled\',!$btn.prop(\'disabled\'));">
+		<a class="atec-nodeco" href="', esc_url($url), '&id=', array_key_first($arr), '&action=', esc_attr($action), '&nav=', esc_attr($nav), '&_wpnonce=', esc_attr($nonce),'"><button disabled="true" class="button button-secondary">', (str_contains($action,'delete')?'<span style="padding-top:4px;" class="'.esc_attr(atec_dash_class('trash')).'"></span> ':''), esc_attr($button), '</button>
+		</a>
+		<select name="', esc_attr($name), '" style="padding: 0px 4px;"
+		onchange="const $link=jQuery(this).parent().find(\'a\'); let href=$link.attr(\'href\'); const pattern = /&id=([\w|_|\-]+)&/g; $link.attr(\'href\',href.replace(pattern, \'&id=\'+jQuery(this).val()+\'&\'));
+		">'; 
+		$c=0;
+		foreach($arr as $key=>$value) { echo '<option value="', esc_attr($key), '" ', $c==0?'seleceted':'', '>', esc_html($value), '</option>'; $c++; } 
+		echo '
+		</select>
+	</div>';
+}
+
 function atec_nav_button_confirm($url,$nonce,$action,$nav,$button,$pro=null): void
 {
 	echo '
-	<div class="alignleft atec-btn-bg" style="background: #f0f0f0;">';
-	if ($pro)
-	{
-		$pro=atec_check_license()===true;
-		if (!$pro)
-		{
-			$link=get_admin_url().'admin.php?page=atec_group&license=true&_wpnonce='.esc_attr(wp_create_nonce('atec_license_nonce'));
-			echo '
-			<a class="atec-nodeco" href="', esc_url($link), '">
-				<span class="atec-fs-9 atec-blue atec-dilb">
-					<span class="', esc_attr(atec_dash_class('awards','atec-fs-16')), '"></span>Upgrade to PRO version.
-				</span>
-			</a><br>';
-		}
-	}
-	echo ($pro===false?'':'<input title="Confirm action" type="checkbox" onchange="const $btn=jQuery(this).parent().find(\'button\'); $btn.prop(\'disabled\',!$btn.prop(\'disabled\'));">'), '
-	<a href="', esc_url($url), '&action=', esc_attr($action), '&nav=', esc_attr($nav), '&_wpnonce=', esc_attr($nonce),'"><button disabled="true" class="button button-secondary">', (str_contains($action,'delete')?'<span style="padding-top:4px;" class="'.esc_attr(atec_dash_class('trash')).'"></span> ':''), esc_attr($button), '</button>
-	</a>
+	<div class="alignleft atec-btn-bg" style="background: #f0f0f0;">
+		<input title="Confirm action" type="checkbox" onchange="const $btn=jQuery(this).parent().find(\'button\'); $btn.prop(\'disabled\',!$btn.prop(\'disabled\'));">
+		<a href="', esc_url($url), '&action=', esc_attr($action), '&nav=', esc_attr($nav), '&_wpnonce=', esc_attr($nonce),'"><button disabled="true" class="button button-secondary">', (str_contains($action,'delete')?'<span style="padding-top:4px;" class="'.esc_attr(atec_dash_class('trash')).'"></span> ':''), esc_attr($button), '</button>
+		</a>
 	</div>';
 }
 
@@ -366,8 +396,8 @@ function atec_progress_div(): void
 	atec_reg_inline_script('progress', 'setTimeout(()=>{ jQuery("#atec_loading").css("opacity",0); },4500);', true); 
 }
 
-function atec_progress(): void { ob_start(); ob_end_flush(); if (ob_get_level() > 0) { ob_flush(); } flush(); }
-function atec_flush(): void { if (ob_get_level() > 0) { ob_end_flush(); } flush(); }
+function atec_progress(): void { @ob_start(); 	while (@ob_end_flush()); @flush(); }
+function atec_flush(): void { while (@ob_end_flush()); @flush(); }
 
 function atec_get_version($slug) { return wp_cache_get('atec_'.esc_attr($slug).'_version'); }
 

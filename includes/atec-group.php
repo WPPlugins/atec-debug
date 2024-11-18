@@ -104,7 +104,7 @@ echo '
 				<th>', esc_attr__('Preview','atec-debug'), '</th>
 				<th>', esc_attr__('Installed','atec-debug'), '</th>
 				<th>', esc_attr__('Description','atec-debug'), '</th>
-				<th>', esc_attr__('PRO features','atec-debug'), '</th>			
+				<th>', '<span class="', esc_attr(atec_dash_class('awards')), '" style="margin-right: 4px;"></span>', esc_attr__('PRO features','atec-debug'), '</th>			
 				</tr>
 			</thead>
 			<tbody>';
@@ -116,10 +116,10 @@ echo '
 			'system-info','SVG','user-roles','web-map-service','webp'];
 			
 		$atec_pro_arr = [
-		'FTP storage','./.','PHP extensions','PHP-snippets','Cleanup comments, posts, revisions, transients and options',
+		'FTP storage','Advanced page cache','PHP extensions','PHP-snippets','Cleanup comments, posts, revisions, transients and options',
 		'Show queries, includes and wp-config.php; manage cron jobs','./.','Deep scan for folder sizes','Automatically add description tag per page','Enable performance and WooCommerce tweaks',
 		'./.','./.','Monitor page performance and queries','DKIM support and test; SPAM filter','Statistics on a world map',
-		'Show the php.ini file, PHP-extensions and system variables; wp-config.php and .htaccess content','./.','List and manage users','./.','PNG, GIF and BMP support'];
+		'Show the php.ini file, PHP-extensions and system variables; wp-config.php and .htaccess content','./.','List and manage users','Discount on atecmap.com API key','PNG, GIF and BMP support'];
 
 		$atec_group_arr_size 	= [83,112,99,68,85,		82,70,111,65,115,	371,79,85,100,822,	115,68,72,440,78];
 		$atec_active			= ['cache-apcu','cache-info','database','debug','dir-scan','stats','system-info','web-map-service'];
@@ -144,7 +144,7 @@ echo '
 							__('Lightweight and GDPR compliant WP statistics','atec-debug'),				
 
 							__('System Information (OS, server, memory, PHP and database details, php.ini, wp-config, .htaccess and PHP extensions)','atec-debug'),
-							__('Ads SVG support for media uploads.','atec-debug'),
+							__('Adds SVG support for media uploads.','atec-debug'),
 							__('Manage WordPress User Roles and Capabilities','atec-debug'),
 							__('Web map, conform with privacy regulations','atec-debug'),
 							__('Auto convert all images to WebP format','atec-debug')
