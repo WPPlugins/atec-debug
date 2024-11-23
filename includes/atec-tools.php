@@ -40,7 +40,7 @@ function atec_integrity_check($dir,$plugin='')
 	wp_remote_get('https://atecplugins.com/WP-Plugins/activated.php?plugin='.esc_attr($plugin).'&domain='.get_bloginfo('url')); 
 }
 
-function atec_TR_empty() { echo '<tr class="emptyTR1"><td colspan="99"></td></tr><tr class="emptyTR2"><td colspan="99"></td></tr>'; }
+function atec_TR_empty() { echo '<tr><td class="emptyTR1" colspan="99"></td></tr><tr><td class="emptyTR2" colspan="99"></td></tr>'; }
 
 function atec_short_string($str,$len=128): string 
 { 
@@ -202,7 +202,7 @@ function atec_nav_tab_dashboard($url, $nonce, $nav, $dir)
 	</h2>';
 }
 
-function atec_nav_tab($url, $nonce, $nav, $arr, $break=0, $pro=true, $highlight='', $about=false): void
+function atec_nav_tab($url, $nonce, $nav, $arr, $break=0, $pro=false, $highlight='', $about=false): void
 {
 	$iconPath=plugins_url('assets/img/icons/',__DIR__);
 	echo '
@@ -302,7 +302,7 @@ function atec_nav_button_select_confirm($url,$nonce,$action,$nav,$button,$arr,$n
 	echo '
 	<div class="alignleft atec-btn-bg" style="background: #f0f0f0;">
 		<input title="Confirm action" type="checkbox" onchange="const $btn=jQuery(this).parent().find(\'button\'); $btn.prop(\'disabled\',!$btn.prop(\'disabled\'));">
-		<a class="atec-nodeco" href="', esc_url($url), '&id=', array_key_first($arr), '&action=', esc_attr($action), '&nav=', esc_attr($nav), '&_wpnonce=', esc_attr($nonce),'"><button disabled="true" class="button button-secondary">', (str_contains($action,'delete')?'<span style="padding-top:4px;" class="'.esc_attr(atec_dash_class('trash')).'"></span> ':''), esc_attr($button), '</button>
+		<a class="atec-nodeco" href="', esc_url($url), '&id=', esc_attr(array_key_first($arr)), '&action=', esc_attr($action), '&nav=', esc_attr($nav), '&_wpnonce=', esc_attr($nonce),'"><button disabled="true" class="button button-secondary">', (str_contains($action,'delete')?'<span style="padding-top:4px;" class="'.esc_attr(atec_dash_class('trash')).'"></span> ':''), esc_attr($button), '</button>
 		</a>
 		<select name="', esc_attr($name), '" style="padding: 0px 4px;"
 		onchange="const $link=jQuery(this).parent().find(\'a\'); let href=$link.attr(\'href\'); const pattern = /&id=([\w|_|\-]+)&/g; $link.attr(\'href\',href.replace(pattern, \'&id=\'+jQuery(this).val()+\'&\'));
@@ -396,8 +396,19 @@ function atec_progress_div(): void
 	atec_reg_inline_script('progress', 'setTimeout(()=>{ jQuery("#atec_loading").css("opacity",0); },4500);', true); 
 }
 
-function atec_progress(): void { @ob_start(); 	while (@ob_end_flush()); @flush(); }
-function atec_flush(): void { while (@ob_end_flush()); @flush(); }
+function atec_progress(): void 
+{ 
+	ob_start(); 
+	if (@ob_get_length()>0) @ob_end_flush(); 
+	if (@ob_get_level() > 0) @ob_flush(); 
+	@flush(); 
+}
+function atec_flush(): void 
+{ 
+	if (@ob_get_length()>0) @ob_end_flush(); 
+	if (@ob_get_level() > 0) @ob_flush();
+	@flush(); 
+}
 
 function atec_get_version($slug) { return wp_cache_get('atec_'.esc_attr($slug).'_version'); }
 
@@ -471,7 +482,7 @@ function atec_reg_inline_script($id, $js, $jquery=false):void { $id='atec_'.$id;
 function atec_get_url(): string
 { 
 	$url_parts	= wp_parse_url( home_url() );
-	$url			= $url_parts['scheme'] . "://" . $url_parts['host'] . (isset($url_parts['port'])?':'.$url_parts['port']:'') .add_query_arg( NULL, NULL );
+	$url			= $url_parts['scheme'] . "://" . $url_parts['host'] . (isset($url_parts['port'])?':'.$url_parts['port']:'') .atec_query();
 	return rtrim(strtok($url, '&'),'/');
 } 
 
@@ -481,8 +492,9 @@ function atec_little_block_with_info($str,$arr,$class='',$buttons=[],$url='',$no
 {
 	$iconPath=plugins_url('assets/img/icons/',__DIR__);
 	$reg = '/#([\-|\w]+)\s?(.*)/i';
+	// style="border-bottom: solid 1px #d0d0d0; padding-bottom:5px;"
 	echo '
-	<div class="atec-db atec-mb-10" style="border-bottom: solid 1px #d0d0d0; padding-bottom:5px;">
+	<div class="atec-db atec-mb-10">
 		<div class="atec-dilb atec-mr-10">'; atec_little_block($str,'H3','atec-head atec-mb-0'); echo '</div>';
 		foreach ($buttons as $b)
 		{ 

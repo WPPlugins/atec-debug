@@ -1,6 +1,6 @@
 <?php
 if (!defined( 'ABSPATH' )) { exit; }
-if (!class_exists('ATEC_wp_memory')) require_once('atec-wp-memory.php');
+if (!class_exists('ATEC_wp_memory')) @require_once('atec-wp-memory.php');
 
 class ATEC_wpd_dashboard { function __construct() {		
 	
@@ -13,6 +13,7 @@ echo '
 	
 	echo '
 	<div class="atec-main">';
+		atec_progress();
 
 		global $wp_filesystem;
 		WP_Filesystem();
@@ -30,7 +31,7 @@ echo '
 		$arr		=['WP_DEBUG','WP_DEBUG_DISPLAY','WP_DEBUG_LOG','SCRIPT_DEBUG','WP_ALLOW_REPAIR','SAVEQUERIES'];
 		$status	=[]; 
 
-		if ($nav=='Info') { require_once('atec-info.php'); new ATEC_info(__DIR__); }
+		if ($nav=='Info') { @require_once('atec-info.php'); new ATEC_info(__DIR__); }
 		elseif ($nav=='Debug')
 		{    
 				$status=['WP_DEBUG'=>WP_DEBUG, 'WP_DEBUG_DISPLAY'=>WP_DEBUG_DISPLAY, 'WP_DEBUG_LOG'=>WP_DEBUG_LOG];
@@ -99,17 +100,16 @@ echo '
 			}
 		}
 					
-		$actions=['#bug Debug','#memory Memory','#toolbox Repair','#bug Script','#update Updates'];
-		$actions=array_merge($actions,['#database Queries','#hourglass-start Cron','#scroll Includes','#sliders wp-config']);
-		if (extension_loaded('xdebug')) $actions[] = '#bug Xdebug';
+		$navs=['#bug Debug','#memory Memory','#toolbox Repair','#bug Script','#update Updates'];
+		$navs=array_merge($navs,['#database Queries','#hourglass-start Cron','#scroll Includes','#sliders wp-config']);
+		if (extension_loaded('xdebug')) $navs[] = '#bug Xdebug';
 		$licenseOk=atec_check_license();
-		atec_nav_tab($url, $nonce, $nav, $actions, $licenseOk?999:5, !$licenseOk);
+		atec_nav_tab($url, $nonce, $nav, $navs, $licenseOk?999:5, !$licenseOk);
 
 		echo '
 		<div class="atec-g atec-border">';
 
-		atec_progress();
-		if (in_array($nav, ['Debug','Queries','Repair','Script','Updates'])) require_once('atec-check.php');
+		if (in_array($nav, ['Debug','Queries','Repair','Script','Updates'])) @require_once('atec-check.php');
 
 		if ($nav=='Cron') 
 		{ 
@@ -156,10 +156,10 @@ echo '
 				else atec_missing_class_check();
 			} 
 		}
-		elseif ($nav=='Memory') { require_once('atec-wpd-memory.php'); new ATEC_wpd_memory($memlimit, $url, $nonce); }
-		elseif ($nav=='Repair') { require_once('atec-wpd-repair.php'); new ATEC_wpd_repair($status, $url, $nonce); }
-		elseif ($nav=='Script') { require_once('atec-wpd-script.php'); new ATEC_wpd_script($status, $url, $nonce); }
-		elseif ($nav=='Updates') { require_once('atec-wpd-updates.php'); new ATEC_wpd_updates($status, $url, $nonce); }
+		elseif ($nav=='Memory') {@require_once(__DIR__.'/atec-wpd-memory.php'); new ATEC_wpd_memory($memlimit, $url, $nonce); }
+		elseif ($nav=='Repair') {@require_once(__DIR__.'/atec-wpd-repair.php'); new ATEC_wpd_repair($status, $url, $nonce); }
+		elseif ($nav=='Script') {@require_once(__DIR__.'/atec-wpd-script.php'); new ATEC_wpd_script($status, $url, $nonce); }
+		elseif ($nav=='Updates') {@require_once(__DIR__.'/atec-wpd-updates.php'); new ATEC_wpd_updates($status, $url, $nonce); }
 		elseif ($nav=='Debug')
 		{
 			delete_option('atec_wpd_new_error'); 
@@ -208,7 +208,7 @@ echo '
 	</div>
 </div>';  
 
-if (!class_exists('ATEC_footer')) require_once('atec-footer.php');
+if (!class_exists('ATEC_footer')) @require_once('atec-footer.php');
 
 }}
 
