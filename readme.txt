@@ -4,7 +4,8 @@ Tags: Essential toolbox to debug a WordPress installation.
 Requires at least: 5.2
 Tested up to: 6.7.1
 Requires PHP: 7.4
-Stable tag: 1.1.6
+Tested up to PHP: 8.4.1
+Stable tag: 1.1.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +53,9 @@ Privacy policy: https://atecplugins.com/privacy-policy/
 9. Config file (wp_config.php)
 
 == Changelog ==
+
+= 1.1.7 [2024.11.27] =
+* Improved plugin activation routine
 
 = 1.1.6 [2024.11.22] =
 * Optimized atec-*-install.php routine
