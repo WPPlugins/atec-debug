@@ -3,7 +3,8 @@ if (!defined( 'ABSPATH' )) { exit; }
 if (!class_exists('ATEC_wp_memory')) @require_once('atec-wp-memory.php');
 
 class ATEC_wpd_dashboard { function __construct() {		
-	
+
+atec_check_admin_bar();
 $mem_tools=new ATEC_wp_memory();
 
 echo '
