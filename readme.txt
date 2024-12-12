@@ -5,7 +5,7 @@ Requires at least: 5.2
 Tested up to: 6.7.1
 Requires PHP: 7.4
 Tested up to PHP: 8.4.1
-Stable tag: 1.1.8
+Stable tag: 1.1.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,15 @@ Privacy policy: https://atecplugins.com/privacy-policy/
 9. Config file (wp_config.php)
 
 == Changelog ==
+
+= 1.1.11 [2024.12.12] =
+* Fixed delay in wp-config changes
+
+= 1.1.10 [2024.12.12] =
+* Removed $debugFileSize
+
+= 1.1.9 [2024.12.12] =
+* Toogle admin bar – improved
 
 = 1.1.8 [2024.12.07] =
 * Toogle admin bar display

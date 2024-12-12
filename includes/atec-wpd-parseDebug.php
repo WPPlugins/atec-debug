@@ -1,15 +1,14 @@
 <?php
 if (!defined( 'ABSPATH' )) { exit; }
 
-class ATEC_wpd_parseDebug { function __construct($customLog, $lastMod, $debugPath, $debugFileSize, $url, $nonce) {		
+class ATEC_wpd_parseDebug { function __construct($customLog, $debugPath, $url, $nonce) {		
 
-global $wp_filesystem;
-WP_Filesystem();
-
+global $wp_filesystem; WP_Filesystem();
 atec_little_block_with_info('Log file',[],'',array('update','delete'),$url,$nonce);
 
 if ($customLog!='') echo '<p style="margin-top: -10px;">Custom log file: ',esc_html($debugPath),'</p>';
-if ($lastMod)
+
+if ($lastMod=($wp_filesystem->exists($debugPath))?$wp_filesystem->mtime($debugPath):false)
 {
 	$date = new DateTime(); $date->setTimestamp($lastMod);
 	echo '<h4>Last modified: ',esc_attr($date->format('Y-m-d h:m:s')),'</h4>';
