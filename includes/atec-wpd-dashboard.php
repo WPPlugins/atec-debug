@@ -17,12 +17,15 @@ private function regExp($config,$key,$subst): array
 		$reg = '/\<\?php\n{0,0}/'; 
 		$subst="<?php\n/* Added by atec-debug */\n".$subst; 
 	}
-	else { $reg = '/define\(\s?\''.$key.'\',\s?[\']?([\w\d]*)[\']?\s?\);/'; }
+	else { $reg = '/define\(\s?\''.$key.'\',\s?[\']?('.$this->regBase.'*)[\']?\s?\);/'; }
 	return ['reg'=>$reg, 'subst'=>$subst];
 }
 
+private $regBase;
+
 function __construct() {		
 
+$this->regBase = '[\/_\-\.\w\d]';
 $mem_tools=new ATEC_wp_memory();
 
 echo '
@@ -46,52 +49,69 @@ echo '
 		
 		$configPath 	= get_home_path().'/wp-config.php';
 		$config 		= $wp_filesystem->get_contents($configPath);
-		$customLog = false; 
-		$debugPath 	= WP_CONTENT_DIR.'/debug.log';
-
+		$customLog = false;
+		$defaultdebugPath 	= WP_CONTENT_DIR.'/debug.log';
+		$debugPath 				= $defaultdebugPath;
+		
 		$debugWP_ 	= ['WP_DEBUG','WP_DEBUG_DISPLAY','WP_DEBUG_LOG'];
 		$otherWP_ 	= ['SCRIPT_DEBUG','WP_ALLOW_REPAIR','SAVEQUERIES','WP_AUTO_UPDATE_CORE'];
 		$allWP_			= array_merge($debugWP_,$otherWP_,['WP_MEMORY_LIMIT']);
 		$status			= [];
 		foreach($allWP_ as $wp_) $status[$wp_]=$wp_==='WP_DEBUG_DISPLAY'?true:($wp_==='WP_MEMORY_LIMIT'?'40M':false);
-		preg_match_all('/define\(\s?\'([\w]+)\',\s?[\']?([\w\d]*)[\']?\s?\);/',$config,$m1);
+		preg_match_all('/define\(\s?\'([\w]+)\',\s?[\']?('.$this->regBase.'*)[\']?\s?\);/',$config,$m1);
 		foreach($m1[0] as $m)
 		{
-			preg_match('/define\(\s?\'([\w]+)\',\s?[\']?([\w\d]*)[\']?\s?\);/',$m,$m2);
+			preg_match('/define\(\s?\'([\w]+)\',\s?[\']?('.$this->regBase.'*)[\']?\s?\);/',$m,$m2);
 			if (in_array($m2[1],$allWP_) && isset($m2[2])) 
 			{
 				$status[$m2[1]]=(bool) (strtolower($m2[2])=='true');
 				if ($m2[1]==='WP_DEBUG_LOG')
-				{ if (!in_array(strtolower($m2[2]),['true','false'])) { $status[$m2[1]]=true; $customLog=true; $debugPath=WP_DEBUG_LOG; } }
+				{ 
+					if (!in_array(strtolower($m2[2]),['true','false'])) 
+					{ 
+						$status[$m2[1]]=true; $customLog=true; $debugPath=$m2[2]!==''?$m2[2]:WP_DEBUG_LOG; 
+					} 
+				}
 			}
 		}
 		
 		if (in_array($nav,['Debug','Memory','Queries','Repair','Updates','Script'])) // All tabs with WP_ checkbox
 		{
-			
 			if ($action=='defaultMemLimit') { $action='memlimit'; $memlimit='40M'; }
-			if ($action=='delete') { $wp_filesystem->delete($debugPath); delete_option('atec_wpd_new_error'); }
+			if ($action=='delete') { $wp_filesystem->delete($debugPath); }
 			else 
-			if (in_array($action, $debugWP_) || in_array($action, $otherWP_) || in_array($action,['memlimit','default']))
+			if (in_array($action, $debugWP_) || in_array($action, $otherWP_) || in_array($action,['memlimit','default','saveLog']))
 			{
 				$set = atec_clean_request('set')=='true';
 				$backupPath=str_replace('.php','.php.atec-debug-bck.txt',$configPath);
 				$wp_filesystem->put_contents($backupPath,$config);
-				if ($action=='memlimit') 
+				if ($action=='saveLog') 
+				{ 
+					$newLog = atec_clean_request('custom_log');
+					$key='WP_DEBUG_LOG';
+					if ($newLog==='' || $newLog===$defaultdebugPath) { atec_info('Reseted to default'); $subst="define( '{$key}', true );"; $debugPath=$defaultdebugPath; $customLog=false; }
+					else
+					{
+						if (!preg_match('/'.$this->regBase.'+/',$newLog) || !str_starts_with($newLog,'/')) 
+						{  atec_error_msg('Invalid path – reseted to default'); $subst="define( '{$key}', true );"; $debugPath=$defaultdebugPath; $customLog=false; }
+						else { $subst="define( '{$key}', '{$newLog}' );"; $debugPath=$newLog; $customLog=true; }
+					}
+				}
+				elseif ($action=='memlimit') 
 				{ 
 					if ($memlimit=='') { $memlimit='40M'; atec_info('WP_MEMORY_LIMIT set to default value: 40M'); }
-					$key='WP_MEMORY_LIMIT'; $subst="define( 'WP_MEMORY_LIMIT', '".$memlimit."' );"; 
+					$key='WP_MEMORY_LIMIT'; $subst="define( '{$key}', '{$memlimit}' );"; 
 				}
 				elseif ($action!='default') 
-				{ $key=$action; $status[$action]=$set; $subst="define( '".$action."', ".($status[$action]?"true":"false")." );"; }
+				{ $key=$action; $status[$action]=$set; $subst="define( '{$key}', ".($status[$action]?"true":"false")." );"; }
 				
 				if ($action=='default')
 				{
 					foreach ($debugWP_ as $key)
 					if ($key!='WP_DEBUG_LOG' || !$customLog)
 					{ 
-						$default=$key=='WP_DEBUG_DISPLAY'?true:false;
-						$subst="define( '".$key."', ".$default." );"; 
+						$default=$key=='WP_DEBUG_DISPLAY'?'true':'false';
+						$subst="define( '{$key}', {$default} );"; 
 						$status[$key]=$value;
 						$config=$this->replaceConfig($config,$key,$subst); 
 					}
@@ -172,9 +192,7 @@ echo '
 		elseif ($nav=='Updates') {@require_once(__DIR__.'/atec-wpd-updates.php'); new ATEC_wpd_updates($status, $url, $nonce); }
 		elseif ($nav=='Debug')
 		{
-			$optName='atec_wpd_new_error'; 
-			if (get_option($optName)) { delete_option($optName); wp_cache_delete($optName,'options'); }
-
+			$optName='atec_wpd_new_error'; delete_option($optName); wp_cache_delete($optName,'options');
 			echo '
 			<div class="atec-btn-div">
   				<div class="tablenav">
@@ -184,6 +202,7 @@ echo '
 								$disabled=$key=='WP_DEBUG_LOG' && $customLog;
 								atec_checkbox_button_div($key,str_replace('WP_','',$key),$disabled,$status[$key],$url,'&action='.$key.'&set='.($status[$key]?'false':'true'),$nonce);
   							}
+							if ((WP_DEBUG_LOG || $customLog) && $action!=='editLog') { echo '<div class="atec-mt-2 atec-mr-10">'; atec_nav_button($url,$nonce,'editLog','','#edit'); echo '</div>'; }
 							echo '<div class="atec-mt-2 atec-mr-10">'; atec_nav_button($url,$nonce,'default','','Reset to default'); echo '</div>';
 			  				atec_help('debug','Options');	
 							echo '
@@ -198,7 +217,25 @@ echo '
 								</ul>
 								Make sure to prevent file access to debug.log by adding this to your .htaccess file:<br>
 								&lt;FilesMatch "debug.log"&gt;Require all denied&lt;/FilesMatch&gt;
-							</div>
+							</div>';
+							
+							if ($action==='editLog')
+							{
+								echo 
+								'<br><div>
+								<form class="atec-border-tiny" method="post" action="'.esc_url($url).'&action=saveLog&_wpnonce='.esc_attr($nonce).'">
+									<table>
+									<tr>
+										<td class="atec-left"><label for="custom_log">Log absolute path</lable></td>
+										<td><input size="45" type="text" placeholder="/var/www/html/debug.log" name="custom_log" value="', esc_url($debugPath), '"></td>
+										<td><input class="button button-primary"  type="submit" value="Save"></td>
+									</tr>
+									</table>
+								</form>
+								</div>';
+							}
+							else if ($customLog!='') echo '<br><div><p style="margin: -2px 0 5px 5px;"><strong>Custom log file:</strong> ',esc_html($debugPath),'</p></div>';
+							echo '
 					</div>
 				</div>
 			</div>';

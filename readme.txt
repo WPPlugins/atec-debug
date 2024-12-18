@@ -5,7 +5,7 @@ Requires at least: 5.2
 Tested up to: 6.7.1
 Requires PHP: 7.4
 Tested up to PHP: 8.4.1
-Stable tag: 1.1.11
+Stable tag: 1.1.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,12 @@ Privacy policy: https://atecplugins.com/privacy-policy/
 9. Config file (wp_config.php)
 
 == Changelog ==
+
+= 1.1.13 [2024.12.17] =
+* Skip large debug.log
+
+= 1.1.12 [2024.12.14] =
+* Custom log file
 
 = 1.1.11 [2024.12.12] =
 * Fixed delay in wp-config changes

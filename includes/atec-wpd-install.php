@@ -11,7 +11,7 @@ add_action( 'admin_enqueue_scripts', function()
 	{
 		atec_reg_style('atec_check',__DIR__,'atec-check.min.css','1.0.001');
 		atec_reg_script('atec_check',__DIR__,'atec-check.min.js','1.0.001');
-		atec_reg_script('atec_debug',__DIR__,'atec-debug.min.js','1.0.0'); 	
+		atec_reg_script('atec_debug',__DIR__,'atec-debug.min.js','1.0.1'); 	
 	}
 });
 
