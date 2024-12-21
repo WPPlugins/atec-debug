@@ -89,7 +89,7 @@ echo '
 				{ 
 					$newLog = atec_clean_request('custom_log');
 					$key='WP_DEBUG_LOG';
-					if ($newLog==='' || $newLog===$defaultdebugPath) { atec_info('Reseted to default'); $subst="define( '{$key}', true );"; $debugPath=$defaultdebugPath; $customLog=false; }
+					if ($newLog==='' || $newLog===$defaultdebugPath) { atec_info_msg('Reseted to default'); $subst="define( '{$key}', true );"; $debugPath=$defaultdebugPath; $customLog=false; }
 					else
 					{
 						if (!preg_match('/'.$this->regBase.'+/',$newLog) || !str_starts_with($newLog,'/')) 
@@ -99,7 +99,7 @@ echo '
 				}
 				elseif ($action=='memlimit') 
 				{ 
-					if ($memlimit=='') { $memlimit='40M'; atec_info('WP_MEMORY_LIMIT set to default value: 40M'); }
+					if ($memlimit=='') { $memlimit='40M'; atec_info_msg('WP_MEMORY_LIMIT set to default value: 40M'); }
 					$key='WP_MEMORY_LIMIT'; $subst="define( '{$key}', '{$memlimit}' );"; 
 				}
 				elseif ($action!='default') 

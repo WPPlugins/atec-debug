@@ -26,7 +26,7 @@ if ($wp_filesystem->exists($debugPath))
 		atec_reg_inline_script('wpd_parseDebug', 'parseDebug();', true);
 	}
 }
-else atec_info('No debug file');
+else atec_info_msg('No debug file');
 
 }}
 ?>
