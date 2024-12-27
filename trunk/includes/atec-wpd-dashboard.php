@@ -52,7 +52,7 @@ echo '
 		$customLog = false;
 		$defaultdebugPath 	= WP_CONTENT_DIR.'/debug.log';
 		$debugPath 				= $defaultdebugPath;
-		
+
 		$debugWP_ 	= ['WP_DEBUG','WP_DEBUG_DISPLAY','WP_DEBUG_LOG'];
 		$otherWP_ 	= ['SCRIPT_DEBUG','WP_ALLOW_REPAIR','SAVEQUERIES','WP_AUTO_UPDATE_CORE'];
 		$allWP_			= array_merge($debugWP_,$otherWP_,['WP_MEMORY_LIMIT']);
@@ -64,17 +64,14 @@ echo '
 			preg_match('/define\(\s?\'([\w]+)\',\s?[\']?('.$this->regBase.'*)[\']?\s?\);/',$m,$m2);
 			if (in_array($m2[1],$allWP_) && isset($m2[2])) 
 			{
-				$status[$m2[1]]=(bool) (strtolower($m2[2])=='true');
+				$status[$m2[1]] = (bool) (strtolower($m2[2])=='true');
 				if ($m2[1]==='WP_DEBUG_LOG')
-				{ 
-					if (!in_array(strtolower($m2[2]),['true','false'])) 
-					{ 
-						$status[$m2[1]]=true; $customLog=true; $debugPath=$m2[2]!==''?$m2[2]:WP_DEBUG_LOG; 
-					} 
-				}
+				{ if (!in_array(strtolower($m2[2]),['true','false'])) { $status[$m2[1]]=true; $customLog=true; $debugPath=$m2[2]!==''?$m2[2]:WP_DEBUG_LOG; } }
 			}
 		}
 		
+		$actionInfoMsg = '';
+		$debugStatusBefore = $status['WP_DEBUG'];
 		if (in_array($nav,['Debug','Memory','Queries','Repair','Updates','Script'])) // All tabs with WP_ checkbox
 		{
 			if ($action=='defaultMemLimit') { $action='memlimit'; $memlimit='40M'; }
@@ -89,17 +86,18 @@ echo '
 				{ 
 					$newLog = atec_clean_request('custom_log');
 					$key='WP_DEBUG_LOG';
-					if ($newLog==='' || $newLog===$defaultdebugPath) { atec_info_msg('Reseted to default'); $subst="define( '{$key}', true );"; $debugPath=$defaultdebugPath; $customLog=false; }
+					if ($newLog==='' || $newLog===$defaultdebugPath) { $actionInfoMsg='Reseted to default'; $subst="define( '{$key}', true );"; $debugPath=$defaultdebugPath; $customLog=false; }
 					else
 					{
 						if (!preg_match('/'.$this->regBase.'+/',$newLog) || !str_starts_with($newLog,'/')) 
-						{  atec_error_msg('Invalid path – reseted to default'); $subst="define( '{$key}', true );"; $debugPath=$defaultdebugPath; $customLog=false; }
+						{  $actionInfoMsg='Invalid path – reseted to default'; $subst="define( '{$key}', true );"; $debugPath=$defaultdebugPath; $customLog=false; }
 						else { $subst="define( '{$key}', '{$newLog}' );"; $debugPath=$newLog; $customLog=true; }
 					}
+					$status[$key]=true;
 				}
 				elseif ($action=='memlimit') 
 				{ 
-					if ($memlimit=='') { $memlimit='40M'; atec_info_msg('WP_MEMORY_LIMIT set to default value: 40M'); }
+					if ($memlimit=='') { $memlimit='40M'; $actionInfoMsg='WP_MEMORY_LIMIT set to default value: 40M'; }
 					$key='WP_MEMORY_LIMIT'; $subst="define( '{$key}', '{$memlimit}' );"; 
 				}
 				elseif ($action!='default') 
@@ -126,7 +124,31 @@ echo '
 				if (in_array($action,['SAVEQUERIES']) && $status['SAVEQUERIES']==false) 
 					atec_reg_inline_script('atec_wpd_hide_sq','jQuery("#wp-admin-bar-atec_wpd_admin_bar_sq").remove();');
 				atec_flush();
+				
+				if ($debugStatusBefore!==$status['WP_DEBUG'])
+				{				
+					$htaccessPath = WP_CONTENT_DIR.'/.htaccess';
+					if ($wp_filesystem->exists($htaccessPath)) $htaccess = $wp_filesystem->get_contents($htaccessPath);
+					if ($htaccess)
+					{
+						$reg = '/#{0,4} BEGIN ATEC-DEBUG-LOG[\n|\s|\S]*#{0,4} END ATEC-DEBUG-LOG\n{0,2}([\n|\s|\S]*)/';
+						$htaccess = preg_replace($reg, "$1", $htaccess);
+					}
+					if ($status['WP_DEBUG'])
+					{
+						$installPath=plugin_dir_path(__DIR__).'install/htaccess_debug_log.txt';
+						if ($wp_filesystem->exists($installPath)) $replace = $wp_filesystem->get_contents($installPath);
+						if ($replace) $htaccess = $replace."\n\n".$htaccess;
+					}
+					if ($htaccess==='') $wp_filesystem->delete($htaccessPath);
+					else 
+					{
+						$result = $wp_filesystem->put_contents($htaccessPath,$htaccess);
+						if (!is_wp_error($result) && $status['WP_DEBUG']) $actionInfoMsg='The debug.log file is now protected through a rewrite rule - if mod_rewrite.c is enabled on your server';
+					}
+				}
 			}
+			
 		}
 		
 		$navs=['#bug Debug','#memory Memory','#toolbox Repair','#bug Script','#update Updates'];
@@ -138,7 +160,8 @@ echo '
 		echo '
 		<div class="atec-g atec-border">';
 
-		if (in_array($nav, ['Debug','Queries','Repair','Script','Updates'])) @require_once('atec-check.php');
+		if (in_array($nav, ['Debug','Queries','Repair','Script','Updates'])) 
+			if (!defined('ATEC_CHECK_INC')) @require_once('atec-check.php');
 
 		if ($nav=='Info') { @require_once('atec-info.php'); new ATEC_info(__DIR__); }
 		elseif ($nav=='Cron') 
@@ -202,7 +225,7 @@ echo '
 								$disabled=$key=='WP_DEBUG_LOG' && $customLog;
 								atec_checkbox_button_div($key,str_replace('WP_','',$key),$disabled,$status[$key],$url,'&action='.$key.'&set='.($status[$key]?'false':'true'),$nonce);
   							}
-							if ((WP_DEBUG_LOG || $customLog) && $action!=='editLog') { echo '<div class="atec-mt-2 atec-mr-10">'; atec_nav_button($url,$nonce,'editLog','','#edit'); echo '</div>'; }
+							if ((WP_DEBUG_LOG || $status['WP_DEBUG_LOG'] || $customLog) && $action!=='editLog') { echo '<div class="atec-mt-2 atec-mr-10">'; atec_nav_button($url,$nonce,'editLog','','#edit'); echo '</div>'; }
 							echo '<div class="atec-mt-2 atec-mr-10">'; atec_nav_button($url,$nonce,'default','','Reset to default'); echo '</div>';
 			  				atec_help('debug','Options');	
 							echo '
@@ -239,6 +262,8 @@ echo '
 					</div>
 				</div>
 			</div>';
+			
+			if ($actionInfoMsg!=='') atec_info_msg($actionInfoMsg);
 
 			require_once('atec-wpd-parseDebug.php');
 			new ATEC_wpd_parseDebug($customLog, $debugPath, $url, $nonce);
