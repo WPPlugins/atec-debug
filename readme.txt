@@ -5,7 +5,7 @@ Requires at least: 5.2
 Tested up to: 6.7.1
 Requires PHP: 7.4
 Tested up to PHP: 8.4.1
-Stable tag: 1.1.19
+Stable tag: 1.1.20
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,9 @@ Privacy policy: https://atecplugins.com/privacy-policy/
 9. Config file (wp_config.php)
 
 == Changelog ==
+
+= 1.1.20 [2025.01.16] =
+* SVN cleanup
 
 = 1.1.19 [2025.01.14] =
 * Fixed error on line 62

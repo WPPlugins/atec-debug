@@ -4,7 +4,7 @@ if (!defined( 'ABSPATH' )) { exit; }
 * Plugin Name:  atec Debug
 * Plugin URI: https://atecplugins.com/
 * Description: Essential toolbox to debug a WordPress installation.
-* Version: 1.1.19
+* Version: 1.1.20
 * Requires at least: 5.2
 * Tested up to: 6.7.1
 * Tested up to PHP: 8.4.1
@@ -18,7 +18,7 @@ if (!defined( 'ABSPATH' )) { exit; }
 
 if (is_admin()) 
 {
-	wp_cache_set('atec_wpd_version','1.1.19');
+	wp_cache_set('atec_wpd_version','1.1.20');
 	register_activation_hook(__FILE__, function() { @require_once('includes/atec-wpd-activation.php'); });
 	
 	if (!defined('ATEC_INIT_INC')) @require_once('includes/atec-init.php');
@@ -34,15 +34,14 @@ if (is_admin())
 	
 	function atec_wpd_admin_bar($wp_admin_bar): void
 	{
-		$newDebug=get_option('atec_wpd_new_error',false)?'Errors':'Debug';
+		$str = get_option('atec_wpd_new_error',false)?'Errors':'Debug';
 		// @codingStandardsIgnoreStart
 		// Image is not an attachement
 		$args = ['id' => 'atec_wpd_admin_bar', 
 				'title' => 
-				'<span style="font-size:12px;">
-				  <img title="WP_DEBUG is enabled" src="'.esc_url(plugins_url( '/assets/img/atec_wpd_icon_admin.svg', __FILE__ )).'" style="vertical-align: bottom; height:14px; margin:9px 4px 9px 0;>"
-				  <span style="color:'.($newDebug==='Debug'?'#000':'red').';">'.esc_attr($newDebug).'</span>
-				</span>',
+				'<span style="font-size:12px; color:'.($str==='Debug'?'white':'red').';"">
+				  <img title="WP_DEBUG is enabled" src="'.esc_url(plugins_url( '/assets/img/atec_wpd_icon_admin.svg', __FILE__ )).'" style="vertical-align: bottom; height:14px; margin:9px 4px 9px 0;">'.esc_attr($str).
+				'</span>',
 				'href' => get_admin_url().'admin.php?page=atec_wpd'];
 		// @codingStandardsIgnoreEnd
 		$wp_admin_bar->add_node($args);
