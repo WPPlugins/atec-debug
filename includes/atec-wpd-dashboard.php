@@ -120,9 +120,9 @@ echo '
 				}
 				$wp_filesystem->put_contents($configPath,$config);
 				if (in_array($action,['default','WP_DEBUG']) && $status['WP_DEBUG']==false) 
-					atec_reg_inline_script('atec_wpd_hide','jQuery("#wp-admin-bar-atec_wpd_admin_bar").remove();');
+					atec_reg_inline_script('wpd_hide','jQuery("#wp-admin-bar-atec_wpd_admin_bar").remove();');
 				if (in_array($action,['SAVEQUERIES']) && $status['SAVEQUERIES']==false) 
-					atec_reg_inline_script('atec_wpd_hide_sq','jQuery("#wp-admin-bar-atec_wpd_admin_bar_sq").remove();');
+					atec_reg_inline_script('wpd_hide_sq','jQuery("#wp-admin-bar-atec_wpd_admin_bar_sq").remove();');
 				atec_flush();
 				
 				if ($debugStatusBefore!==$status['WP_DEBUG'])
@@ -166,7 +166,7 @@ echo '
 		if ($nav=='Info') { @require_once('atec-info.php'); new ATEC_info(__DIR__); }
 		elseif ($nav=='Cron') 
 		{ 
-			if (atec_pro_feature('`Cron´ lists all cron jobs with the option to selective delete')) 
+			if (atec_pro_feature('”Cron“ lists all cron jobs with the option to selective delete')) 
 			{ 
 				atec_include_if_exists(__DIR__,'atec-wpd-parseCron-pro.php');
 				if (class_exists('ATEC_wpd_parseCron')) new ATEC_wpd_parseCron($url, $nonce, $action); 
@@ -175,7 +175,7 @@ echo '
 		}
 		elseif ($nav=='Includes') 
 		{ 
-			if (atec_pro_feature('`Included´ lists all php scripts included on current page'))
+			if (atec_pro_feature('„Included“ lists all php scripts included on current page'))
 			{ 
 				atec_include_if_exists(__DIR__,'atec-wpd-parseIncludes-pro.php');
 				if (class_exists('ATEC_wpd_included')) new ATEC_wpd_included(); 
@@ -184,7 +184,7 @@ echo '
 		}
 		elseif ($nav=='Queries') 
 		{ 
-			if (atec_pro_feature('`Queries´ enables SAVEQUERIES to capture and display all database queries on the last page called')) 
+			if (atec_pro_feature('„Queries“ enables SAVEQUERIES to capture and display all database queries on the last page called')) 
 			{ 
 				atec_include_if_exists(__DIR__,'atec-wpd-parseQueries-pro.php');
 				if (class_exists('ATEC_wpd_parseQueries')) new ATEC_wpd_parseQueries($status, $url, $nonce); 
@@ -193,7 +193,7 @@ echo '
 		}
 		elseif ($nav=='Xdebug') 
 		{ 
-			if (atec_pro_feature('`Xdebug´ shows all information about the Xdebug extension')) 
+			if (atec_pro_feature('„Xdebug“ shows all information about the Xdebug extension')) 
 			{ 
 				atec_include_if_exists(__DIR__,'atec-wpd-Xdebug-pro.php');
 				if (class_exists('ATEC_wpd_Xdebug')) new ATEC_wpd_Xdebug();
@@ -202,7 +202,7 @@ echo '
 		}
 		elseif ($nav=='wp_config') 
 		{ 
-			if (atec_pro_feature('`WP-Config´ shows the content of the wordpress wp-config.php file')) 
+			if (atec_pro_feature('„WP-Config“ shows the content of the wordpress wp-config.php file')) 
 			{ 
 				atec_include_if_exists(__DIR__,'atec-parseWPconfig-pro.php');
 				if (class_exists('ATEC_parseWPconfig')) new ATEC_parseWPconfig();
@@ -215,7 +215,7 @@ echo '
 		elseif ($nav=='Updates') {@require_once(__DIR__.'/atec-wpd-updates.php'); new ATEC_wpd_updates($status, $url, $nonce); }
 		elseif ($nav=='Debug')
 		{
-			$optName='atec_wpd_new_error'; delete_option($optName); wp_cache_delete($optName,'options');
+			$optName='atec_wpd_new_error'; delete_option($optName); 
 			echo '
 			<div class="atec-btn-div">
   				<div class="tablenav">
@@ -232,7 +232,7 @@ echo '
 							<div id="debug_help" class="atec-help atec-dn">
 								All of these options are constants defined in the wp-config.php file.
 								<ul>';
-	  							$desc	=[ 'WP_DEBUG'=>'WP_DEBUG triggers the “debug” mode. Will show errors, notices, and warnings.',
+	  							$desc	=[ 'WP_DEBUG'=>'WP_DEBUG triggers the „debug” mode. Will show errors, notices, and warnings.',
 												'WP_DEBUG_DISPLAY'=>'WP_DEBUG_DISPLAY controls whether debug messages are shown inside the HTML of pages.',
 												'WP_DEBUG_LOG'=>'WP_DEBUG_LOG causes all errors to also be saved to a debug.log.'];
 								foreach ($debugWP_ as $key) echo '<li class="small" style="margin: 0;">',esc_html($desc[$key]),'</li>';
@@ -249,7 +249,7 @@ echo '
 								<form class="atec-border-tiny" method="post" action="'.esc_url($url).'&action=saveLog&_wpnonce='.esc_attr($nonce).'">
 									<table>
 									<tr>
-										<td class="atec-left"><label for="custom_log">Log absolute path</lable></td>
+										<td class="atec-left"><label for="custom_log">Log absolute path</label></td>
 										<td><input size="45" type="text" placeholder="/var/www/html/debug.log" name="custom_log" value="', esc_url($debugPath), '"></td>
 										<td><input class="button button-primary"  type="submit" value="Save"></td>
 									</tr>

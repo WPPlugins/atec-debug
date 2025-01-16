@@ -3,7 +3,7 @@ if (!defined( 'ABSPATH' )) { exit; }
 
 class ATEC_wpd_memory { function __construct($memlimit,$url,$nonce) {		
 
-$peak		= './.';
+$peak		= '-/-';
 $percent	= '';
 $phpMemLimit			= wp_convert_hr_to_bytes(ini_get('memory_limit'));
 $wpMemLimit			=  wp_convert_hr_to_bytes($memlimit!=''?$memlimit:(!defined('WP_MEMORY_LIMIT') || WP_MEMORY_LIMIT==''?'40M':WP_MEMORY_LIMIT));
