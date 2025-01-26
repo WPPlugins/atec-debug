@@ -5,7 +5,7 @@ Requires at least: 5.2
 Tested up to: 6.7.1
 Requires PHP: 7.4
 Tested up to PHP: 8.4.1
-Stable tag: 1.1.22
+Stable tag: 1.1.23
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,9 @@ Privacy policy: https://atecplugins.com/privacy-policy/
 9. Config file (wp_config.php)
 
 == Changelog ==
+
+= 1.1.23 [2025.01.26] =
+* removed exit() afer redirect
 
 = 1.1.22 [2025.01.26] =
 * Improved admin bar toggle
