@@ -4,7 +4,7 @@ if (!defined( 'ABSPATH' )) { exit; }
 * Plugin Name:  atec Debug
 * Plugin URI: https://atecplugins.com/
 * Description: Essential toolbox to debug a WordPress installation.
-* Version: 1.1.23
+* Version: 1.1.24
 * Requires at least: 4.9.8
 * Tested up to: 6.7.1
 * Tested up to PHP: 8.4.2
@@ -18,10 +18,9 @@ if (!defined( 'ABSPATH' )) { exit; }
 
 if (is_admin()) 
 {
-	wp_cache_set('atec_wpd_version','1.1.23');
-	register_activation_hook(__FILE__, function() { @require_once('includes/atec-wpd-activation.php'); });
+	register_activation_hook(__FILE__, function() { @require('includes/atec-wpd-activation.php'); });
 	
-	if (!defined('ATEC_INIT_INC')) @require_once('includes/atec-init.php');
+	if (!defined('ATEC_INIT_INC')) @require('includes/atec-init.php');
 	add_action('admin_menu', function() 
 	{ 
 		$str=WP_DEBUG?'WP_DEBUG':''; 
@@ -30,7 +29,7 @@ if (is_admin())
 	});
 	
 	global $atec_active_slug;
-	if (in_array($atec_active_slug=atec_get_slug(), ['atec_group','atec_wpd'])) @require_once(__DIR__.'/includes/atec-wpd-install.php');
+	if (in_array($atec_active_slug=atec_get_slug(), ['atec_group','atec_wpd'])) @require('includes/atec-wpd-install.php');
 	
 	function atec_wpd_admin_bar($wp_admin_bar): void
 	{
@@ -69,21 +68,14 @@ if (is_admin())
 		if (defined('SAVEQUERIES') && SAVEQUERIES) add_action('admin_bar_menu', 'atec_wpd_admin_bar_sq', PHP_INT_MAX);
 		if (!defined('ATEC_WP_MEMORY_ADMIN_BAR'))
 		{
-			if (!class_exists('ATEC_wp_memory')) @require_once('includes/atec-wp-memory.php');
+			if (!class_exists('ATEC_wp_memory')) @require('includes/atec-wp-memory.php');
 			add_action('admin_bar_menu', 'atec_wp_memory_admin_bar', PHP_INT_MAX);
 		}
 	}
 
 	if (WP_DEBUG && WP_DEBUG_LOG)
 	{
-		function atec_wpd_error($code, $message, $data, $wp_error )
-		{
-			// @codingStandardsIgnoreStart
-			// Speed up things without WP_Filesystem
-			if (trim($message)!=='') { error_log($code.': '.$message); update_option('atec_wpd_new_error',true); }
-			// @codingStandardsIgnoreEnd
-			$wp_error->remove($code);
-		}
+		function atec_wpd_error($code, $message, $data, $wp_error ) { if (trim($message)!=='') update_option('atec_wpd_new_error',true); }
 		add_action('wp_error_added', 'atec_wpd_error', 10, 4);
 	};
 }

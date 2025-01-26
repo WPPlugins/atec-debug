@@ -1,6 +1,6 @@
 <?php
 if (!defined( 'ABSPATH' )) { exit; }
-if (!class_exists('ATEC_wp_memory')) @require_once('atec-wp-memory.php');
+if (!class_exists('ATEC_wp_memory')) @require('atec-wp-memory.php');
 
 class ATEC_wpd_dashboard { 
 	
@@ -24,6 +24,8 @@ private function regExp($config,$key,$subst): array
 private $regBase;
 
 function __construct() {	
+
+if ($ddd) ;
 	
 $url		= atec_get_url();
 $nonce = wp_create_nonce(atec_nonce());
@@ -46,7 +48,7 @@ echo '
 	<div class="atec-main">';
 		atec_progress();
 
-		global $wp_filesystem; 	WP_Filesystem();
+		global $wp_filesystem; WP_Filesystem();
 		
 		$memlimit=atec_clean_request('memlimit');
 		
@@ -175,9 +177,9 @@ echo '
 		<div class="atec-g atec-border">';
 
 		if (in_array($nav, ['Debug','Queries','Repair','Script','Updates'])) 
-			if (!defined('ATEC_CHECK_INC')) @require_once('atec-check.php');
+			if (!defined('ATEC_CHECK_INC')) @require('atec-check.php');
 
-		if ($nav=='Info') { @require_once('atec-info.php'); new ATEC_info(__DIR__); }
+		if ($nav=='Info') { @require('atec-info.php'); new ATEC_info(__DIR__); }
 		elseif ($nav=='Cron') 
 		{ 
 			if (atec_pro_feature('”Cron“ lists all cron jobs with the option to selective delete')) 
@@ -223,13 +225,14 @@ echo '
 				else atec_missing_class_check();
 			} 
 		}
-		elseif ($nav=='Memory') {@require_once(__DIR__.'/atec-wpd-memory.php'); new ATEC_wpd_memory($memlimit, $url, $nonce); }
-		elseif ($nav=='Repair') {@require_once(__DIR__.'/atec-wpd-repair.php'); new ATEC_wpd_repair($status, $url, $nonce); }
-		elseif ($nav=='Script') {@require_once(__DIR__.'/atec-wpd-script.php'); new ATEC_wpd_script($status, $url, $nonce); }
-		elseif ($nav=='Updates') {@require_once(__DIR__.'/atec-wpd-updates.php'); new ATEC_wpd_updates($status, $url, $nonce); }
+		elseif ($nav=='Memory') {@require(__DIR__.'/atec-wpd-memory.php'); new ATEC_wpd_memory($memlimit, $url, $nonce); }
+		elseif ($nav=='Repair') {@require(__DIR__.'/atec-wpd-repair.php'); new ATEC_wpd_repair($status, $url, $nonce); }
+		elseif ($nav=='Script') {@require(__DIR__.'/atec-wpd-script.php'); new ATEC_wpd_script($status, $url, $nonce); }
+		elseif ($nav=='Updates') {@require(__DIR__.'/atec-wpd-updates.php'); new ATEC_wpd_updates($status, $url, $nonce); }
 		elseif ($nav=='Debug')
 		{
-			$optName='atec_wpd_new_error'; delete_option($optName); 
+			$optName='atec_wpd_new_error'; delete_option($optName);
+			
 			echo '
 			<div class="atec-btn-div">
   				<div class="tablenav">
@@ -279,7 +282,7 @@ echo '
 			
 			if ($actionInfoMsg!=='') atec_info_msg($actionInfoMsg);
 
-			require_once('atec-wpd-parseDebug.php');
+			@require('atec-wpd-parseDebug.php');
 			new ATEC_wpd_parseDebug($customLog, $debugPath, $url, $nonce);
 			}	
 		
@@ -288,7 +291,7 @@ echo '
 	</div>
 </div>';  
 
-if (!class_exists('ATEC_footer')) @require_once('atec-footer.php');
+if (!class_exists('ATEC_footer')) @require('atec-footer.php');
 
 }}
 

@@ -14,7 +14,7 @@ if (! defined('ABSPATH') ) { die('Forbidden'); }
 
 // @codingStandardsIgnoreStart
 // Speed up things without WP_Filesystem
-error_reporting(E_ALL & ~E_NOTICE & ~E_DEPRECATED & ~E_USER_DEPRECATED);
+error_reporting(E_ALL ^ E_DEPRECATED);
 // @codingStandardsIgnoreEnd
 ?>
 
