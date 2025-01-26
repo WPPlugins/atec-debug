@@ -23,10 +23,19 @@ private function regExp($config,$key,$subst): array
 
 private $regBase;
 
-function __construct() {		
+function __construct() {	
+	
+$url		= atec_get_url();
+$nonce = wp_create_nonce(atec_nonce());
+$action = atec_clean_request('action');
+$nav 	= atec_clean_request('nav');
+if ($nav==='') $nav='Debug';
+
+if ($action==='adminBar') atec_check_admin_bar('wpd',$url,$nonce,$nav);
 
 $this->regBase = '[\/_\-\.\w\d]';
 $mem_tools=new ATEC_wp_memory();
+stripslashes(null);
 
 echo '
 <div class="atec-page">';
@@ -39,16 +48,10 @@ echo '
 
 		global $wp_filesystem; 	WP_Filesystem();
 		
-		$url		= atec_get_url();
-		$nonce = wp_create_nonce(atec_nonce());
-		$action = atec_clean_request('action');
-		$nav 	= atec_clean_request('nav');
-		if ($nav==='') $nav='Debug';
-		
 		$memlimit=atec_clean_request('memlimit');
 		
 		$configPath 	= get_home_path().'/wp-config.php';
-		$config 		= $wp_filesystem->get_contents($configPath);
+		$config 		= @$wp_filesystem->get_contents($configPath);
 		$customLog = false;
 		$defaultdebugPath 	= WP_CONTENT_DIR.'/debug.log';
 		$debugPath 				= $defaultdebugPath;
@@ -75,13 +78,13 @@ echo '
 		if (in_array($nav,['Debug','Memory','Queries','Repair','Updates','Script'])) // All tabs with WP_ checkbox
 		{
 			if ($action=='defaultMemLimit') { $action='memlimit'; $memlimit='40M'; }
-			if ($action=='delete') { $wp_filesystem->delete($debugPath); }
+			if ($action=='delete') { @$wp_filesystem->delete($debugPath); }
 			else 
 			if (in_array($action, $debugWP_) || in_array($action, $otherWP_) || in_array($action,['memlimit','default','saveLog']))
 			{
 				$set = atec_clean_request('set')=='true';
 				$backupPath=str_replace('.php','.php.atec-debug-bck.txt',$configPath);
-				$wp_filesystem->put_contents($backupPath,$config);
+				@$wp_filesystem->put_contents($backupPath,$config);
 				if ($action=='saveLog') 
 				{ 
 					$newLog = atec_clean_request('custom_log');
@@ -118,7 +121,8 @@ echo '
 				{ 
 					$config=$this->replaceConfig($config,$key,$subst);
 				}
-				$wp_filesystem->put_contents($configPath,$config);
+				
+				@$wp_filesystem->put_contents($configPath,$config);
 				if (in_array($action,['default','WP_DEBUG']) && $status['WP_DEBUG']==false) 
 					atec_reg_inline_script('wpd_hide','jQuery("#wp-admin-bar-atec_wpd_admin_bar").remove();');
 				if (in_array($action,['SAVEQUERIES']) && $status['SAVEQUERIES']==false) 
@@ -128,22 +132,32 @@ echo '
 				if ($debugStatusBefore!==$status['WP_DEBUG'])
 				{				
 					$htaccessPath = WP_CONTENT_DIR.'/.htaccess';
-					if ($wp_filesystem->exists($htaccessPath)) $htaccess = $wp_filesystem->get_contents($htaccessPath);
+					if (@$wp_filesystem->exists($htaccessPath)) $htaccess = @$wp_filesystem->get_contents($htaccessPath);
 					if ($htaccess)
 					{
 						$reg = '/#{0,4} BEGIN ATEC-DEBUG-LOG[\n|\s|\S]*#{0,4} END ATEC-DEBUG-LOG\n{0,2}([\n|\s|\S]*)/';
 						$htaccess = preg_replace($reg, "$1", $htaccess);
 					}
+					
+					$atec_wpd_log_filename='atec-wpd-debug-log.php';
+					$MU_wpd_log_path=WPMU_PLUGIN_DIR.'/@'.$atec_wpd_log_filename;
+					
 					if ($status['WP_DEBUG'])
 					{
-						$installPath=plugin_dir_path(__DIR__).'install/htaccess_debug_log.txt';
-						if ($wp_filesystem->exists($installPath)) $replace = $wp_filesystem->get_contents($installPath);
+						$installDir = plugin_dir_path(__DIR__).'install/';
+						atec_mkdir_if_not_exists(WPMU_PLUGIN_DIR);
+						@$wp_filesystem->copy($installDir.$atec_wpd_log_filename,$MU_wpd_log_path);
+
+						$installPath = $installDir.'htaccess_debug_log.txt';
+						if (@$wp_filesystem->exists($installPath)) $replace = @$wp_filesystem->get_contents($installPath);
 						if ($replace) $htaccess = $replace."\n\n".$htaccess;
 					}
-					if ($htaccess==='') $wp_filesystem->delete($htaccessPath);
+					else @$wp_filesystem->delete($MU_wpd_log_path);
+					
+					if ($htaccess==='') @$wp_filesystem->delete($htaccessPath);
 					else 
 					{
-						$result = $wp_filesystem->put_contents($htaccessPath,$htaccess);
+						$result = @$wp_filesystem->put_contents($htaccessPath,$htaccess);
 						if (!is_wp_error($result) && $status['WP_DEBUG']) $actionInfoMsg='The debug.log file is now protected through a rewrite rule - if mod_rewrite.c is enabled on your server';
 					}
 				}

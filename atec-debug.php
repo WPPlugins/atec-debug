@@ -4,10 +4,10 @@ if (!defined( 'ABSPATH' )) { exit; }
 * Plugin Name:  atec Debug
 * Plugin URI: https://atecplugins.com/
 * Description: Essential toolbox to debug a WordPress installation.
-* Version: 1.1.21
-* Requires at least: 5.2
+* Version: 1.1.22
+* Requires at least: 4.9.8
 * Tested up to: 6.7.1
-* Tested up to PHP: 8.4.1
+* Tested up to PHP: 8.4.2
 * Requires PHP: 7.4
 * Author: Chris Ahrweiler ℅ atecplugins.com
 * Author URI: https://atec-systems.com/
@@ -18,7 +18,7 @@ if (!defined( 'ABSPATH' )) { exit; }
 
 if (is_admin()) 
 {
-	wp_cache_set('atec_wpd_version','1.1.21');
+	wp_cache_set('atec_wpd_version','1.1.22');
 	register_activation_hook(__FILE__, function() { @require_once('includes/atec-wpd-activation.php'); });
 	
 	if (!defined('ATEC_INIT_INC')) @require_once('includes/atec-init.php');
@@ -34,7 +34,7 @@ if (is_admin())
 	
 	function atec_wpd_admin_bar($wp_admin_bar): void
 	{
-		$str = get_option('atec_wpd_new_error',false)?'Errors':'Debug';
+		$str = get_option('atec_wpd_new_error')?'Errors':'Debug';
 		// @codingStandardsIgnoreStart
 		// Image is not an attachement
 		$args = ['id' => 'atec_wpd_admin_bar', 
@@ -63,7 +63,7 @@ if (is_admin())
 		$wp_admin_bar->add_node($args);		
 	}
 
-	if (get_option('atec_admin_bar',true))
+	if (get_option('atec_wpd_admin_bar'))
 	{
 		if (WP_DEBUG) add_action('admin_bar_menu', 'atec_wpd_admin_bar', PHP_INT_MAX);
 		if (defined('SAVEQUERIES') && SAVEQUERIES) add_action('admin_bar_menu', 'atec_wpd_admin_bar_sq', PHP_INT_MAX);
@@ -74,6 +74,17 @@ if (is_admin())
 		}
 	}
 
-	if (WP_DEBUG && WP_DEBUG_LOG) add_action('wp_error_added', function() { update_option('atec_wpd_new_error',true); });
+	if (WP_DEBUG && WP_DEBUG_LOG)
+	{
+		function atec_wpd_error($code, $message, $data, $wp_error )
+		{
+			// @codingStandardsIgnoreStart
+			// Speed up things without WP_Filesystem
+			if (trim($message)!=='') { error_log($code.': '.$message); update_option('atec_wpd_new_error',true); }
+			// @codingStandardsIgnoreEnd
+			$wp_error->remove($code);
+		}
+		add_action('wp_error_added', 'atec_wpd_error', 10, 4);
+	};
 }
 ?>
