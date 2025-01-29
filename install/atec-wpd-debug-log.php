@@ -5,6 +5,7 @@ if (! defined('ABSPATH') ) { die('Forbidden'); }
 * Plugin Name: atec Debug Log
 * Plugin URI: https://atecplugins.com/
 * Description: Customize logging.
+* Version: 1.0.0
 * Author: Chris Ahrweiler ℅ atecplugins.com
 * Author URI: https://atec-systems.com/
 * License: GPL2
