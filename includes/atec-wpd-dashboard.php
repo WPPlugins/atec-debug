@@ -148,27 +148,21 @@ echo '
 								$reg = '/#{0,4} BEGIN ATEC-DEBUG-LOG[\n|\s|\S]*#{0,4} END ATEC-DEBUG-LOG\n{0,2}([\n|\s|\S]*)/';
 								$htaccess = preg_replace($reg, "$1", $htaccess);
 							}
-							
-							$atec_wpd_log_filename='atec-wpd-debug-log.php';
-							$MU_wpd_log_path=WPMU_PLUGIN_DIR.'/@'.$atec_wpd_log_filename;
-							
+						
 							if ($status['WP_DEBUG'])
 							{
 								$installDir = plugin_dir_path(__DIR__).'install/';
-								atec_mkdir_if_not_exists(WPMU_PLUGIN_DIR);
-								@$wp_filesystem->copy($installDir.$atec_wpd_log_filename,$MU_wpd_log_path);
-				
 								$installPath = $installDir.'htaccess_debug_log.txt';
 								if (@$wp_filesystem->exists($installPath)) $replace = @$wp_filesystem->get_contents($installPath);
 								if ($replace) $htaccess = $replace."\n\n".$htaccess;
 							}
-							else @$wp_filesystem->delete($MU_wpd_log_path);
 							
 							if ($htaccess==='') @$wp_filesystem->delete($htaccessPath);
 							else 
 							{
 								$result = @$wp_filesystem->put_contents($htaccessPath,$htaccess);
-								if (!is_wp_error($result) && $status['WP_DEBUG']) $actionInfoMsg='The debug.log file is now protected through a rewrite rule - if mod_rewrite.c is enabled on your server';
+								if (!is_wp_error($result) && $status['WP_DEBUG']) 
+									$actionInfoMsg='The debug.log file is now protected through a rewrite rule - if mod_rewrite.c is enabled on your server';
 							}
 						}
 					}
