@@ -1,10 +1,10 @@
 <?php
-if (!defined( 'ABSPATH' )) { exit; }
+if (!defined('ABSPATH')) { exit(); }
 /**
 * Plugin Name:  atec Debug
 * Plugin URI: https://atecplugins.com/
 * Description: Essential toolbox to debug a WordPress installation.
-* Version: 1.1.27
+* Version: 1.1.30
 * Requires at least: 4.9.8
 * Tested up to: 6.7.1
 * Tested up to PHP: 8.4.2
@@ -16,7 +16,7 @@ if (!defined( 'ABSPATH' )) { exit; }
 * Text Domain:  atec-debug
 */
 
-wp_cache_set('atec_wpd_version','1.1.27');
+wp_cache_set('atec_wpd_version','1.1.30');
 
 if (is_admin()) 
 {
@@ -36,8 +36,7 @@ if (is_admin())
 	function atec_wpd_admin_bar($wp_admin_bar): void
 	{
 		$str = get_option('atec_wpd_new_error')?'Errors':'Debug';
-		// @codingStandardsIgnoreStart
-		// Image is not an attachement
+		// @codingStandardsIgnoreStart | Image is not an attachement
 		$args = ['id' => 'atec_wpd_admin_bar', 
 				'title' => 
 				'<span style="font-size:12px; color:'.($str==='Debug'?'white':'red').';"">
@@ -51,8 +50,7 @@ if (is_admin())
 	function atec_wpd_admin_bar_sq($wp_admin_bar): void
 	{
 		$nonce = wp_create_nonce('atec_wpd_nonce');
-		// @codingStandardsIgnoreStart
-		// Image is not an attachement
+		// @codingStandardsIgnoreStart | Image is not an attachement
 		$args = ['id' => 'atec_wpd_admin_bar_sq', 
 					  'title' => '
 						  <span style="font-size:12px;">
@@ -68,9 +66,9 @@ if (is_admin())
 	{
 		if (WP_DEBUG) add_action('admin_bar_menu', 'atec_wpd_admin_bar', PHP_INT_MAX);
 		if (defined('SAVEQUERIES') && SAVEQUERIES) add_action('admin_bar_menu', 'atec_wpd_admin_bar_sq', PHP_INT_MAX);
-		if (!defined('ATEC_WP_MEMORY_ADMIN_BAR'))
+		if (!class_exists('ATEC_wp_memory')) 
 		{
-			if (!class_exists('ATEC_wp_memory')) @require('includes/atec-wp-memory.php');
+			@require('includes/atec-wp-memory.php');
 			add_action('admin_bar_menu', 'atec_wp_memory_admin_bar', PHP_INT_MAX);
 		}
 	}
@@ -81,7 +79,9 @@ if (is_admin())
 		{ 
 			if (trim($message)!=='') 
 			{
+				// @codingStandardsIgnoreStart
 				error_log('WPD: '.$code.' | '.$message);
+				// @codingStandardsIgnoreEnd
 				update_option('atec_wpd_new_error',true); 
 			}
 		}
@@ -94,4 +94,5 @@ if ((($atec_fit_it = get_option('atec_fix_it',[]))['debug']??'')!==wp_cache_get(
 	if (!function_exists('atec_query')) @require('includes/atec-init.php');
 	if (function_exists('atec_fixit')) atec_fixit(__DIR__,'debug','wpd',$atec_fit_it);
 }
+
 ?>

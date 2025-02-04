@@ -1,5 +1,5 @@
 <?php
-if (!defined( 'ABSPATH' )) { exit; }
+if (!defined('ABSPATH')) { exit(); }
 if (!class_exists('ATEC_wp_memory')) @require('atec-wp-memory.php');
 
 class ATEC_wpd_dashboard { 
@@ -142,7 +142,7 @@ echo '
 						if ($debugStatusBefore!==$status['WP_DEBUG'])
 						{				
 							$htaccessPath = WP_CONTENT_DIR.'/.htaccess';
-							if (@$wp_filesystem->exists($htaccessPath)) $htaccess = @$wp_filesystem->get_contents($htaccessPath);
+							$htaccess = @$wp_filesystem->exists($htaccessPath)?@$wp_filesystem->get_contents($htaccessPath):'';
 							if ($htaccess)
 							{
 								$reg = '/#{0,4} BEGIN ATEC-DEBUG-LOG[\n|\s|\S]*#{0,4} END ATEC-DEBUG-LOG\n{0,2}([\n|\s|\S]*)/';
@@ -223,7 +223,8 @@ echo '
 				elseif ($nav=='Debug')
 				{
 					$optName='atec_wpd_new_error'; delete_option($optName);
-					
+					atec_reg_inline_style('wpd_admin_bar', '#atec_wpd_admin_span { color: white !important; }');
+
 					echo '
 					<div class="atec-btn-div">
 						<div class="tablenav">

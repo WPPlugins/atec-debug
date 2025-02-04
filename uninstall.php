@@ -1,5 +1,5 @@
 <?php
-	if (!defined('ABSPATH')) die;
+	if (!defined('ABSPATH')) { exit(); }
 	wp_cache_delete('atec_wpd_version');
 	wp_cache_delete('atec_wpd_debug_size');
 
