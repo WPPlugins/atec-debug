@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) { exit(); }
 $atec_group_arr = 
 [
 	['slug'=>'wpau', 'name'=>'auth-keys','desc'=>__('Randomize the authentication keys and salt in the „wp-config.php“ file.','atec-debug'),'pro'=>'-/-','wp'=>false, 'multi'=>true],
-	['slug'=>'wpb', 'name'=>'backup','desc'=>__('All-in-one Backup and restore solution – fast & reliable','atec-debug'),'pro'=>'FTP storage (FTP & SSH)','wp'=>false, 'multi'=>false],
+	['slug'=>'wpb', 'name'=>'backup','desc'=>__('All-in-one Backup and restore solution – fast & reliable','atec-debug'),'pro'=>'FTP storage (FTP & SSH)','wp'=>true, 'multi'=>false],
 		['slug'=>'wpbn', 'name'=>'banner','desc'=>__('Temporary site banner with auto-hide feature','atec-debug'),'pro'=>'-/-','wp'=>false, 'multi'=>true],
 	['slug'=>'wpca', 'name'=>'cache-apcu','desc'=>__('APCu object and page cache','atec-debug'),'pro'=>'Advanced page cache','wp'=>true, 'multi'=>true],
 	['slug'=>'wpci', 'name'=>'cache-info','desc'=>__('Cache Info & Statistics (OPcache, all types of Object-Caches & JIT)','atec-debug'),'pro'=>'PHP extensions','wp'=>true, 'multi'=>true],

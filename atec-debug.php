@@ -4,11 +4,13 @@ if (!defined('ABSPATH')) { exit(); }
 * Plugin Name:  atec Debug
 * Plugin URI: https://atecplugins.com/
 * Description: Essential toolbox to debug a WordPress installation.
-* Version: 1.1.30
-* Requires at least: 4.9.8
-* Tested up to: 6.7.1
+* Version: 1.1.31
+* Requires at least:4.9
+* Tested up to: 6.7
 * Tested up to PHP: 8.4.2
 * Requires PHP: 7.4
+* Requires CP: 1.7
+* Premium URI: https://atecplugins.com
 * Author: Chris Ahrweiler ℅ atecplugins.com
 * Author URI: https://atec-systems.com/
 * License: GPL2
@@ -16,7 +18,7 @@ if (!defined('ABSPATH')) { exit(); }
 * Text Domain:  atec-debug
 */
 
-wp_cache_set('atec_wpd_version','1.1.30');
+wp_cache_set('atec_wpd_version','1.1.31');
 
 if (is_admin()) 
 {
@@ -69,7 +71,7 @@ if (is_admin())
 		if (!class_exists('ATEC_wp_memory')) 
 		{
 			@require('includes/atec-wp-memory.php');
-			add_action('admin_bar_menu', 'atec_wp_memory_admin_bar', PHP_INT_MAX);
+			add_action('admin_bar_menu', function($args) { (new ATEC_wp_memory)->atec_wp_memory_admin_bar($args); }, PHP_INT_MAX);
 		}
 	}
 
@@ -91,8 +93,8 @@ if (is_admin())
 
 if ((($atec_fit_it = get_option('atec_fix_it',[]))['debug']??'')!==wp_cache_get('atec_wpau_version'))
 { 
-	if (!function_exists('atec_query')) @require('includes/atec-init.php');
-	if (function_exists('atec_fixit')) atec_fixit(__DIR__,'debug','wpd',$atec_fit_it);
+	if (!class_exists('ATEC_fixit')) @require('includes/atec-fixit.php');
+	(new ATEC_fixit)->atec_fixit(__DIR__,'debug','wpd',$atec_fit_it);
 }
 
 ?>

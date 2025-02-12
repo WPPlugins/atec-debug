@@ -36,32 +36,32 @@ if ($action==='adminBar') atec_check_admin_bar('wpd',$url,$nonce,$nav);
 $this->regBase = '[\/_\-\.\w\d]';
 $mem_tools=new ATEC_wp_memory();
 
-echo '
-<div class="atec-page">';
+echo 
+'<div class="atec-page">';
 	$mem_tools->memory_usage();
-	atec_header(__DIR__,'wpd','Debug');	
+	$licenseOk = atec_header(__DIR__,'wpd','Debug');	
 	
-	echo '
-	<div class="atec-main">';
+	echo 
+	'<div class="atec-main">';
 		atec_progress();
 		
 		$navs=['#bug Debug','#memory Memory','#toolbox Repair','#bug Script','#update Updates','#database Queries','#hourglass-start Cron','#scroll Includes','#sliders wp-config'];
 		if (extension_loaded('xdebug')) $navs[] = '#bug Xdebug';
-		$licenseOk=atec_check_license();
-		atec_nav_tab($url, $nonce, $nav, $navs, $licenseOk?999:5, !$licenseOk);
+		atec_nav_tab($url, $nonce, $nav, $navs, $licenseOk?999:5, $licenseOk);
 		
-		echo '
-		<div class="atec-g atec-border">';
+		echo
+		'<div class="atec-g atec-border">';
 			atec_flush();
 			
 			if ($nav=='Info') { @require('atec-info.php'); new ATEC_info(__DIR__); }
 			{
-				global $wp_filesystem; WP_Filesystem();
+				if (!class_exists('ATEC_fs')) @require('atec-fs.php');
+				$afs = new ATEC_fs();
 				
 				$memlimit=atec_clean_request('memlimit');
 				
 				$configPath 	= get_home_path().'/wp-config.php';
-				$config 		= @$wp_filesystem->get_contents($configPath);
+				$config = $afs->get($configPath,'');
 				$customLog = false;
 				$defaultdebugPath 	= WP_CONTENT_DIR.'/debug.log';
 				$debugPath 				= $defaultdebugPath;
@@ -88,13 +88,13 @@ echo '
 				if (in_array($nav,['Debug','Memory','Queries','Repair','Updates','Script'])) // All tabs with WP_ checkbox
 				{
 					if ($action=='defaultMemLimit') { $action='memlimit'; $memlimit='40M'; }
-					if ($action=='delete') { @$wp_filesystem->delete($debugPath); }
+					if ($action=='delete') { $afs->unlink($debugPath); }
 					else 
 					if (in_array($action, $debugWP_) || in_array($action, $otherWP_) || in_array($action,['memlimit','default','saveLog']))
 					{
 						$set = atec_clean_request('set')=='true';
 						$backupPath=str_replace('.php','.atec-debug-bck.php',$configPath);
-						@$wp_filesystem->put_contents($backupPath,$config);
+						$afs->put($backupPath,$config);
 						if ($action=='saveLog') 
 						{ 
 							$newLog = atec_clean_request('custom_log');
@@ -132,7 +132,8 @@ echo '
 							$config=$this->replaceConfig($config,$key,$subst);
 						}
 						
-						@$wp_filesystem->put_contents($configPath,$config);
+						if ($config!=='') $afs->put($configPath,$config);
+						
 						if (in_array($action,['default','WP_DEBUG']) && $status['WP_DEBUG']==false) 
 							atec_reg_inline_script('wpd_hide','jQuery("#wp-admin-bar-atec_wpd_admin_bar").remove();');
 						if (in_array($action,['SAVEQUERIES']) && $status['SAVEQUERIES']==false) 
@@ -142,7 +143,7 @@ echo '
 						if ($debugStatusBefore!==$status['WP_DEBUG'])
 						{				
 							$htaccessPath = WP_CONTENT_DIR.'/.htaccess';
-							$htaccess = @$wp_filesystem->exists($htaccessPath)?@$wp_filesystem->get_contents($htaccessPath):'';
+							$htaccess = $afs->get($htaccessPath);
 							if ($htaccess)
 							{
 								$reg = '/#{0,4} BEGIN ATEC-DEBUG-LOG[\n|\s|\S]*#{0,4} END ATEC-DEBUG-LOG\n{0,2}([\n|\s|\S]*)/';
@@ -153,14 +154,14 @@ echo '
 							{
 								$installDir = plugin_dir_path(__DIR__).'install/';
 								$installPath = $installDir.'htaccess_debug_log.txt';
-								if (@$wp_filesystem->exists($installPath)) $replace = @$wp_filesystem->get_contents($installPath);
+								$replace = $afs->get($installPath);
 								if ($replace) $htaccess = $replace."\n\n".$htaccess;
 							}
 							
-							if ($htaccess==='') @$wp_filesystem->delete($htaccessPath);
+							if ($htaccess==='') @$afs->unlink($htaccessPath);
 							else 
 							{
-								$result = @$wp_filesystem->put_contents($htaccessPath,$htaccess);
+								$result = @$afs->put($htaccessPath,$htaccess);
 								if (!is_wp_error($result) && $status['WP_DEBUG']) 
 									$actionInfoMsg='The debug.log file is now protected through a rewrite rule - if mod_rewrite.c is enabled on your server';
 							}
