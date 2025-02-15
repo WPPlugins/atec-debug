@@ -5,7 +5,7 @@ if (!function_exists('atec_header')) @require(__DIR__.'/atec-tools.php');
 add_action( 'admin_enqueue_scripts', function() 
 { 
 	atec_reg_style('atec',__DIR__,'atec-style.min.css','1.0.007');
-
+	
 	global $atec_active_slug;
 	if ($atec_active_slug!=='atec_group')
 	{
@@ -14,9 +14,6 @@ add_action( 'admin_enqueue_scripts', function()
 		atec_reg_script('atec_debug',__DIR__,'atec-debug.min.js','1.0.1'); 	
 	}
 });
-
-if ($atec_active_slug!=='atec_group') 
-{ 
-	function atec_wpd(): void { @require(__DIR__.'/atec-wpd-dashboard.php'); } 
-}
+	
+if ($atec_active_slug!=='atec_group') { function atec_wpd(): void { @require(__DIR__.'/atec-wpd-dashboard.php'); } }
 ?>

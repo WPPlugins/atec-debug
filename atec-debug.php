@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) { exit(); }
 * Plugin Name:  atec Debug
 * Plugin URI: https://atecplugins.com/
 * Description: Essential toolbox to debug a WordPress installation.
-* Version: 1.1.31
+* Version: 1.1.32
 * Requires at least:4.9
 * Tested up to: 6.7
 * Tested up to PHP: 8.4.2
@@ -17,8 +17,8 @@ if (!defined('ABSPATH')) { exit(); }
 * License URI:  https://www.gnu.org/licenses/gpl-2.0.html
 * Text Domain:  atec-debug
 */
-
-wp_cache_set('atec_wpd_version','1.1.31');
+	
+wp_cache_set('atec_wpd_version','1.1.32');
 
 if (is_admin()) 
 {
@@ -32,7 +32,6 @@ if (is_admin())
 		atec_wp_menu(__FILE__,'atec_wpd',$str===''?'Debug':'<span title="'.$str.' is enabled">Debug</span>❕');
 	});
 	
-	global $atec_active_slug;
 	if (in_array($atec_active_slug=atec_get_slug(), ['atec_group','atec_wpd'])) @require('includes/atec-wpd-install.php');
 	
 	function atec_wpd_admin_bar($wp_admin_bar): void
@@ -42,7 +41,7 @@ if (is_admin())
 		$args = ['id' => 'atec_wpd_admin_bar', 
 				'title' => 
 				'<span style="font-size:12px; color:'.($str==='Debug'?'white':'red').';"">
-				  <img title="WP_DEBUG is enabled" src="'.esc_url(plugins_url( '/assets/img/atec_wpd_icon_admin.svg', __FILE__ )).'" style="vertical-align: bottom; height:14px; margin:9px 4px 9px 0;">'.esc_attr($str).
+				<img title="WP_DEBUG is enabled" src="'.esc_url(plugins_url( '/assets/img/atec_wpd_icon_admin.svg', __FILE__ )).'" style="vertical-align: bottom; height:14px; margin:9px 4px 9px 0;">'.esc_attr($str).
 				'</span>',
 				'href' => get_admin_url().'admin.php?page=atec_wpd'];
 		// @codingStandardsIgnoreEnd
@@ -54,10 +53,10 @@ if (is_admin())
 		$nonce = wp_create_nonce('atec_wpd_nonce');
 		// @codingStandardsIgnoreStart | Image is not an attachement
 		$args = ['id' => 'atec_wpd_admin_bar_sq', 
-					  'title' => '
-						  <span style="font-size:12px;">
-							  <img title="SAVEQUERIES is enabled" src="'.esc_url( plugins_url( '/assets/img/atec_wpd_icon_admin.svg', __FILE__ ) ) .'" style="vertical-align: bottom; height:14px; margin:9px 4px 9px 0;">
-							  <span style="color:red;">QUERIES</span>
+					'title' => '
+						<span style="font-size:12px;">
+							<img title="SAVEQUERIES is enabled" src="'.esc_url( plugins_url( '/assets/img/atec_wpd_icon_admin.svg', __FILE__ ) ) .'" style="vertical-align: bottom; height:14px; margin:9px 4px 9px 0;">
+							<span style="color:red;">QUERIES</span>
 						</span>',
 					'href' => get_admin_url().'admin.php?page=atec_wpd&nav=Queries&_wpnonce='.esc_attr($nonce)];
 		// @codingStandardsIgnoreEnd
@@ -91,10 +90,13 @@ if (is_admin())
 	};
 }
 
-if ((($atec_fit_it = get_option('atec_fix_it',[]))['debug']??'')!==wp_cache_get('atec_wpau_version'))
-{ 
-	if (!class_exists('ATEC_fixit')) @require('includes/atec-fixit.php');
-	(new ATEC_fixit)->atec_fixit(__DIR__,'debug','wpd',$atec_fit_it);
-}
+(function() {
+	
+	if ((($atec_fit_it = get_option('atec_fix_it',[]))['debug']??'')!==wp_cache_get('atec_wpd_version'))
+	{ 
+		if (!class_exists('ATEC_fixit')) @require('includes/atec-fixit.php');
+		(new ATEC_fixit)->atec_fixit(__DIR__,'debug','wpd',$atec_fit_it);
+	}
 
+})();
 ?>

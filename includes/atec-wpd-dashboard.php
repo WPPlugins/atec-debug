@@ -45,7 +45,7 @@ echo
 	'<div class="atec-main">';
 		atec_progress();
 		
-		$navs=['#bug Debug','#memory Memory','#toolbox Repair','#bug Script','#update Updates','#database Queries','#hourglass-start Cron','#scroll Includes','#sliders wp-config'];
+		$navs=['#bug Debug','#memory Memory','#admin-tools Repair','#bug Script','#update Updates','#database Queries','#hourglass Cron','#scroll Includes','#admin-settings wp-config'];
 		if (extension_loaded('xdebug')) $navs[] = '#bug Xdebug';
 		atec_nav_tab($url, $nonce, $nav, $navs, $licenseOk?999:5, $licenseOk);
 		
