@@ -28,14 +28,18 @@ function parseXDebug()
 
 function parseDebug()
 {
-	const debug=jQuery("#debug"); 
-	let html=debug.html();
-	html=html.replace(/on\sline\s([\d]+)/gm, "<span class='atec-red'>LINE $1</span>");
-	html=html.replace(/(\/[\w\d\-\_]+\.php)\s/gm, "<b>$1 </b>");
-	html=html.replace(/(PHP\sDeprecated)/gm, "<font color='blue'>Deprecated</font>");
-	html=html.replace(/(Undefined)/gm, "<font color='blue'>$1</font>");
-	html=html.replace(/(Uncaught)/gm, "<font color='blue'>$1</font>");
-	html=html.replace(/(syntax\serror)/gm, "<font color='blue'>$1</font>");
-	debug.html(html);
-	if (html!=='') debug.show();
+	const debug=jQuery("#debug");
+	if (typeof debug !== "undefined")
+	{
+		let html=debug.html();
+		html=html.replace(/(\[[\w\d\s\-\:]+\]\s)/gm, "");
+		html=html.replace(/on\sline\s([\d]+)/gm, "<span class='atec-red'>LINE $1</span>");
+		html=html.replace(/(\/[\w\d\-\_]+\.php)\s/gm, "<b>$1 </b>");
+		html=html.replace(/(PHP\sDeprecated)/gm, "<font color='blue'>Deprecated</font>");
+		html=html.replace(/(Undefined)/gm, "<font color='blue'>$1</font>");
+		html=html.replace(/(Uncaught)/gm, "<font color='blue'>$1</font>");
+		html=html.replace(/(syntax\serror)/gm, "<font color='blue'>$1</font>");
+		debug.html(html);
+		if (html!=='') debug.show();
+	}
 }

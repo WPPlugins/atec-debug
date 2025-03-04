@@ -9,7 +9,7 @@ echo '
 <div class="atec-btn-div">
   <div class="tablenav">
 	<div class="atec-dilb">'; atec_checkbox_button_div(esc_attr($value),esc_attr($value),false,$status[$value],$url,'&nav=Updates&action='.esc_attr($value).'&set='.($status[$value]?'false':'true'),$nonce); echo '</div>
-	<div class="atec-dilb atec-vat">'; 
+	<div class="atec-dilb atec-vat atec-ml-10">'; 
 		atec_help('updates','Update settings'); 
 		echo '
 		<div id="updates_help" class="atec-help atec-dn">

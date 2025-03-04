@@ -11,7 +11,7 @@ atec_little_block_with_info('Log file',[],'',array('update','delete'),$url,$nonc
 if ($lastMod = $afs->mtime($debugPath));
 {
 	$date = new DateTime(); $date->setTimestamp($lastMod);
-	echo '<h4>Last modified: ',esc_attr($date->format('Y-m-d H:i:s')),'</h4>';
+	echo '<h4 class="atec-fs-14">Last modified: ',esc_attr($date->format('Y-m-d H:i:s')),'</h4>';
 }
 
 if ($afs->exists($debugPath)) 
