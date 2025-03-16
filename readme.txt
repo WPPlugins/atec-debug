@@ -6,7 +6,7 @@ Tested up to: 6.7
 Requires PHP: 7.4
 Requires CP: 1.7
 Tested up to PHP: 8.4.1
-Stable tag: 1.1.33
+Stable tag: 1.1.34
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,6 +55,9 @@ Privacy policy: https://atecplugins.com/privacy-policy/
 9. Config file (wp_config.php)
 
 == Changelog ==
+
+= 1.1.34 [2025.03.16] =
+* New style.css and check.css
 
 = 1.1.33 [2025.03.04] =
 * Framework changes

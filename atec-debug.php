@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) { exit(); }
 * Plugin Name:  atec Debug
 * Plugin URI: https://atecplugins.com/
 * Description: Essential toolbox to debug a WordPress installation.
-* Version: 1.1.33
+* Version: 1.1.34
 * Requires at least:4.9
 * Tested up to: 6.7
 * Tested up to PHP: 8.4.2
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) { exit(); }
 * Text Domain:  atec-debug
 */
 	
-wp_cache_set('atec_wpd_version','1.1.33');
+wp_cache_set('atec_wpd_version','1.1.34');
 
 if (is_admin()) 
 {
@@ -78,7 +78,7 @@ if (is_admin())
 	{
 		function atec_wpd_error($code, $message) 
 		{ 
-			if (trim($message)!=='') 
+			if (trim($message)!=='' && !in_array($code,['rest_user_invalid_id','rest_global_styles_not_found','rest_post_invalid_parent','rest_no_route','rest_post_invalid_id','rest_not_in_enum','rest_invalid_type'])) 
 			{
 				// @codingStandardsIgnoreStart
 				error_log('WPD: '.$code.' | '.$message);

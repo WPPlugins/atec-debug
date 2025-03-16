@@ -174,7 +174,7 @@ echo
 				
 				if ($nav==='Cron') 
 				{ 
-					if (atec_pro_feature('”Cron“ lists all cron jobs with the option to selective delete')) 
+					if (atec_pro_feature('”Cron“ lists all cron jobs with the option to selective delete',false,$licenseOk))
 					{ 
 						atec_include_if_exists(__DIR__,'atec-wpd-parseCron-pro.php');
 						if (class_exists('ATEC_wpd_parseCron')) new ATEC_wpd_parseCron($url, $nonce, $action); 
@@ -183,7 +183,7 @@ echo
 				}
 				elseif ($nav==='Includes') 
 				{ 
-					if (atec_pro_feature('„Included“ lists all php scripts included on current page'))
+					if (atec_pro_feature('„Included“ lists all php scripts included on current page',false,$licenseOk))
 					{ 
 						atec_include_if_exists(__DIR__,'atec-wpd-parseIncludes-pro.php');
 						if (class_exists('ATEC_wpd_included')) new ATEC_wpd_included(); 
@@ -192,7 +192,7 @@ echo
 				}
 				elseif ($nav==='Queries') 
 				{ 
-					if (atec_pro_feature('„Queries“ enables SAVEQUERIES to capture and display all database queries on the last page called')) 
+					if (atec_pro_feature('„Queries“ enables SAVEQUERIES to capture and display all database queries on the last page called',false,$licenseOk))
 					{ 
 						atec_include_if_exists(__DIR__,'atec-wpd-parseQueries-pro.php');
 						if (class_exists('ATEC_wpd_parseQueries')) new ATEC_wpd_parseQueries($status, $url, $nonce); 
@@ -201,7 +201,7 @@ echo
 				}
 				elseif ($nav==='Xdebug') 
 				{ 
-					if (atec_pro_feature('„Xdebug“ shows all information about the Xdebug extension')) 
+					if (atec_pro_feature('„Xdebug“ shows all information about the Xdebug extension',false,$licenseOk))
 					{ 
 						atec_include_if_exists(__DIR__,'atec-wpd-Xdebug-pro.php');
 						if (class_exists('ATEC_wpd_Xdebug')) new ATEC_wpd_Xdebug();
@@ -210,7 +210,7 @@ echo
 				}
 				elseif ($nav==='wp_config') 
 				{ 
-					if (atec_pro_feature('„WP-Config“ shows the content of the wordpress wp-config.php file')) 
+					if (atec_pro_feature('„WP-Config“ shows the content of the wordpress wp-config.php file',false,$licenseOk))
 					{ 
 						atec_include_if_exists(__DIR__,'atec-parseWPconfig-pro.php');
 						if (class_exists('ATEC_parseWPconfig')) new ATEC_parseWPconfig();
@@ -227,51 +227,51 @@ echo
 					atec_reg_inline_style('wpd_admin_bar', '#atec_wpd_admin_span { color: white !important; }');
 
 					echo '
-					<div class="atec-btn-div">
-						<div class="tablenav">
-							<div class="atec-btn-chk-div">';
-									foreach ($debugWP_ as $key) 
-									{
-										$disabled=$key=='WP_DEBUG_LOG' && $customLog;
-										atec_checkbox_button_div($key,str_replace('WP_','',$key),$disabled,$status[$key],$url,'&action='.$key.'&set='.($status[$key]?'false':'true'),$nonce);
-									}
-									if ((WP_DEBUG_LOG || $status['WP_DEBUG_LOG'] || $customLog) && $action!=='editLog') { echo '<div class="atec-mt-2 atec-mr-10">'; atec_nav_button($url,$nonce,'editLog','','#edit'); echo '</div>'; }
-									echo '<div class="atec-mt-2 atec-mr-10">'; atec_nav_button($url,$nonce,'default','','Reset to default'); echo '</div>';
-									atec_help('debug','Options');	
-									echo '
-									<div id="debug_help" class="atec-help atec-dn">
-										All of these options are constants defined in the wp-config.php file.
-										<ul>';
-										$desc	=[ 'WP_DEBUG'=>'WP_DEBUG triggers the „debug” mode. Will show errors, notices, and warnings.',
-														'WP_DEBUG_DISPLAY'=>'WP_DEBUG_DISPLAY controls whether debug messages are shown inside the HTML of pages.',
-														'WP_DEBUG_LOG'=>'WP_DEBUG_LOG causes all errors to also be saved to a debug.log.'];
-										foreach ($debugWP_ as $key) echo '<li class="small" style="margin: 0;">',esc_html($desc[$key]),'</li>';
-									echo '
-										</ul>
-										Make sure to prevent file access to debug.log by adding this to your .htaccess file:<br>
-										&lt;FilesMatch "debug.log"&gt;Require all denied&lt;/FilesMatch&gt;
-									</div>';
-									
-									if ($action==='editLog')
-									{
-										echo 
-										'<br><div>
-										<form class="atec-border-tiny" method="post" action="'.esc_url($url).'&action=saveLog&_wpnonce='.esc_attr($nonce).'">
-											<table>
-											<tr>
-												<td class="atec-left"><label for="custom_log">Log absolute path</label></td>
-												<td><input size="45" type="text" placeholder="/var/www/html/debug.log" name="custom_log" value="', esc_url($debugPath), '"></td>
-												<td><input class="button button-primary"  type="submit" value="Save"></td>
-											</tr>
-											</table>
-										</form>
-										</div>';
-									}
-									else if ($customLog!='') echo '<br><div><p style="margin: -2px 0 5px 5px;"><strong>Custom log file:</strong> ',esc_html($debugPath),'</p></div>';
-									echo '
+					<div class="atec-btn-div">';
+						foreach ($debugWP_ as $key) 
+						{
+							$disabled=$key=='WP_DEBUG_LOG' && $customLog;
+							atec_checkbox_button_div($key,str_replace('WP_','',$key),$disabled,$status[$key],$url,'&action='.$key.'&set='.($status[$key]?'false':'true'),$nonce);
+						}
+						if ((WP_DEBUG_LOG || $status['WP_DEBUG_LOG'] || $customLog) && $action!=='editLog') { echo '<div class="atec-mr-10">'; atec_nav_button($url,$nonce,'editLog','','#edit'); echo '</div>'; }
+						
+						echo 
+						'<div class="atec-float-right">'; 
+							atec_nav_button($url,$nonce,'default','','Reset to default');
+							atec_help('debug','Options');	
+							echo
+							'<div id="debug_help" class="atec-help atec-dn">
+								All of these options are constants defined in the wp-config.php file.
+								<ul>';
+								$desc	=[ 'WP_DEBUG'=>'WP_DEBUG triggers the „debug” mode. Will show errors, notices, and warnings.',
+												'WP_DEBUG_DISPLAY'=>'WP_DEBUG_DISPLAY controls whether debug messages are shown inside the HTML of pages.',
+												'WP_DEBUG_LOG'=>'WP_DEBUG_LOG causes all errors to also be saved to a debug.log.'];
+								foreach ($debugWP_ as $key) echo '<li class="small" style="margin: 0;">',esc_html($desc[$key]),'</li>';
+							echo '
+								</ul>
+								Make sure to prevent file access to debug.log by adding this to your .htaccess file:<br>
+								&lt;FilesMatch "debug.log"&gt;Require all denied&lt;/FilesMatch&gt;
 							</div>
-						</div>
-					</div>';
+						</div>';
+						
+						if ($action==='editLog')
+						{
+							echo 
+							'<br><div>
+							<form class="atec-border-tiny" method="post" action="'.esc_url($url).'&action=saveLog&_wpnonce='.esc_attr($nonce).'">
+								<table>
+								<tr>
+									<td class="atec-left"><label for="custom_log">Log absolute path</label></td>
+									<td><input size="45" type="text" placeholder="/var/www/html/debug.log" name="custom_log" value="', esc_url($debugPath), '"></td>
+									<td><input class="button button-primary"  type="submit" value="Save"></td>
+								</tr>
+								</table>
+							</form>
+							</div>';
+						}
+						else if ($customLog!='') echo '<br><div><p style="margin: -2px 0 5px 5px;"><strong>Custom log file:</strong> ',esc_html($debugPath),'</p></div>';
+					echo 
+					'</div>';
 					
 					if ($actionInfoMsg!=='') atec_info_msg($actionInfoMsg);
 		
