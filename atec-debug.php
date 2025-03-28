@@ -1,10 +1,10 @@
 <?php
-if (!defined('ABSPATH')) { exit(); }
+if (!defined('ABSPATH')) { exit; }
 /**
 * Plugin Name:  atec Debug
 * Plugin URI: https://atecplugins.com/
 * Description: Essential toolbox to debug a WordPress installation.
-* Version: 1.1.34
+* Version: 1.1.35
 * Requires at least:4.9
 * Tested up to: 6.7
 * Tested up to PHP: 8.4.2
@@ -18,13 +18,13 @@ if (!defined('ABSPATH')) { exit(); }
 * Text Domain:  atec-debug
 */
 	
-wp_cache_set('atec_wpd_version','1.1.34');
+wp_cache_set('atec_wpd_version','1.1.35');
 
 if (is_admin()) 
 {
-	register_activation_hook(__FILE__, function() { @require('includes/atec-wpd-activation.php'); });
+	register_activation_hook(__FILE__, function() { require('includes/atec-wpd-activation.php'); });
 	
-	if (!function_exists('atec_query')) @require('includes/atec-init.php');
+	if (!function_exists('atec_query')) require('includes/atec-init.php');
 	add_action('admin_menu', function() 
 	{ 
 		$str=WP_DEBUG?'WP_DEBUG':''; 
@@ -66,13 +66,13 @@ if (is_admin())
 				if (defined('SAVEQUERIES') && SAVEQUERIES) add_action('admin_bar_menu', 'atec_wpd_admin_bar_sq', PHP_INT_MAX);
 				if (!class_exists('ATEC_wp_memory')) 
 				{
-					@require('includes/atec-wp-memory.php');
+					require('includes/atec-wp-memory.php');
 					add_action('admin_bar_menu', function($args) { (new ATEC_wp_memory)->atec_wp_memory_admin_bar($args); }, PHP_INT_MAX);
 				}
 			}	
 		}
 	});
-	if (in_array($atec_active_slug=atec_get_slug(), ['atec_group','atec_wpd'])) @require('includes/atec-wpd-install.php');
+	if (in_array($atec_active_slug=atec_get_slug(), ['atec_group','atec_wpd'])) require('includes/atec-wpd-install.php');
 
 	if (WP_DEBUG && WP_DEBUG_LOG)
 	{
@@ -90,13 +90,9 @@ if (is_admin())
 	};
 }
 
-(function() {
-	
-	if ((($atec_fit_it = get_option('atec_fix_it',[]))['debug']??'')!==wp_cache_get('atec_wpd_version'))
-	{ 
-		if (!class_exists('ATEC_fixit')) @require('includes/atec-fixit.php');
-		(new ATEC_fixit)->atec_fixit(__DIR__,'debug','wpd',$atec_fit_it);
-	}
-
-})();
+add_action('init', function() 
+{
+	if (!class_exists('ATEC_fixit')) require('includes/atec-fixit.php');
+	ATEC_fixit::atec_fixit(__DIR__,'debug','wpd');
+})
 ?>

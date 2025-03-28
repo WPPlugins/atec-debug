@@ -2,13 +2,14 @@ function parseWPconfig()
 {
 	const config=jQuery("#atec_wp_config"); 
 	let html=config.html();
-	html=html.replace(/(\w+_DEBUG_?\w*)/gm, "<b class='atec-red'>$1</b>");
+	html = html.replace(
+        /define\(\s*(['"])(\w+_DEBUG_?\w*)(['"])/gm,
+        "define($1<b class='atec-red'>$2</b>$3"
+      );      
 	html=html.replace(/(WP_MEMORY_LIMIT|WP_ALLOW_REPAIR|WP_AUTO_UPDATE_CORE|SCRIPT_DEBUG|SAVEQUERIES|WP_CACHE)/gm, "<b class='atec-red'>$1</b>");
 	html=html.replace(/(\/\/\s(.*)\n)/gm, "<font color=#aaa>$1</font>");
 	html=html.replace(/(\/\*\*?\s(.*)\*\/\n)/gm, "<font color=#aaa>$1</font>");
-
-	const regex = /(define\(\s?\'AUTH_KEY\'[\s\S;]*)\n\n\/\*\*#@\-\*\//gm;
-	html=html.replace(regex, "<font color=#7F00C5>$1</font>");
+	html = html.replace(/(define\(\s*['"]AUTH_KEY['"][\s\S]*?define\(\s*['"]NONCE_SALT['"]\s*,\s*['"][^'"]+['"]\s*\);\s*\n?)\/\*\*#@-\*\//gm,"<font color=blue>$1</font>/**#@-*/");
 	html=html.replace(/\n\n/gm, "\n");
 	config.html(html);
 }

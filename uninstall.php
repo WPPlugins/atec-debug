@@ -1,10 +1,10 @@
 <?php
-if (!defined('ABSPATH')) { exit(); }
+if (!defined('ABSPATH')) { exit; }
 wp_cache_delete('atec_wpd_version');
 wp_cache_delete('atec_wpd_debug_size');
 
 (function() {
-	if (!class_exists('ATEC_fs')) @require('includes/atec-fs.php');
+	if (!class_exists('ATEC_fs')) require('includes/atec-fs.php');
 	$afs = new ATEC_fs();
 	
 	if (WP_DEBUG)

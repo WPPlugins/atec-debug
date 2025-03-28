@@ -1,9 +1,9 @@
 <?php
-if (!defined('ABSPATH')) { exit(); }
+if (!defined('ABSPATH')) { exit; }
 
 class ATEC_wpd_parseDebug { function __construct($customLog, $debugPath, $url, $nonce) {		
 
-if (!class_exists('ATEC_fs')) @require('atec-fs.php');
+if (!class_exists('ATEC_fs')) require('atec-fs.php');
 $afs = new ATEC_fs();
 
 atec_little_block_with_info('Log file',[],'',array('update','delete'),$url,$nonce);
