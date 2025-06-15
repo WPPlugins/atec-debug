@@ -1,19 +1,3 @@
-function parseWPconfig()
-{
-	const config=jQuery("#atec_wp_config"); 
-	let html=config.html();
-	html = html.replace(
-        /define\(\s*(['"])(\w+_DEBUG_?\w*)(['"])/gm,
-        "define($1<b class='atec-red'>$2</b>$3"
-      );      
-	html=html.replace(/(WP_MEMORY_LIMIT|WP_ALLOW_REPAIR|WP_AUTO_UPDATE_CORE|SCRIPT_DEBUG|SAVEQUERIES|WP_CACHE)/gm, "<b class='atec-red'>$1</b>");
-	html=html.replace(/(\/\/\s(.*)\n)/gm, "<font color=#aaa>$1</font>");
-	html=html.replace(/(\/\*\*?\s(.*)\*\/\n)/gm, "<font color=#aaa>$1</font>");
-	html = html.replace(/(define\(\s*['"]AUTH_KEY['"][\s\S]*?define\(\s*['"]NONCE_SALT['"]\s*,\s*['"][^'"]+['"]\s*\);\s*\n?)\/\*\*#@-\*\//gm,"<font color=blue>$1</font>/**#@-*/");
-	html=html.replace(/\n\n/gm, "\n");
-	config.html(html);
-}
-
 function parseXDebug()
 {
 	const xdebug=jQuery("#xdebug"); 
@@ -27,20 +11,15 @@ function parseXDebug()
 	xdebug.html(html).show();
 };
 
-function parseDebug()
-{
-	const debug=jQuery("#debug");
-	if (typeof debug !== "undefined")
-	{
-		let html=debug.html();
-		html=html.replace(/(\[[\w\d\s\-\:]+\]\s)/gm, "");
-		html=html.replace(/on\sline\s([\d]+)/gm, "<span class='atec-red'>LINE $1</span>");
-		html=html.replace(/(\/[\w\d\-\_]+\.php)\s/gm, "<b>$1 </b>");
-		html=html.replace(/(PHP\sDeprecated)/gm, "<font color='blue'>Deprecated</font>");
-		html=html.replace(/(Undefined)/gm, "<font color='blue'>$1</font>");
-		html=html.replace(/(Uncaught)/gm, "<font color='blue'>$1</font>");
-		html=html.replace(/(syntax\serror)/gm, "<font color='blue'>$1</font>");
+function parseDebugOptimized() {
+	const debug = jQuery("#debug");
+	if (debug.length) {
+		let html = debug.html();
+		// Highlight line numbers
+		html = html.replace(/on\sline\s(\d+)/gi, "<span class='atec-red atec-bold'>LINE $1</span>");
+		// Use <span> instead of <font>, which is deprecated
+		html = html.replace(/\b(PHP\sDeprecated|Undefined|Uncaught|syntax\serror)\b/gi, match => `<span class='atec-blue'>${match}</span>`);
 		debug.html(html);
-		if (html!=='') debug.show();
+		if (html !== '') debug.show();
 	}
 }

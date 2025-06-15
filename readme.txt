@@ -1,12 +1,12 @@
 === atec Debug ===
 Contributors: DocJoJo
-Tags: Essential toolbox to debug a WordPress installation.
-Requires at least:4.9
-Tested up to: 6.7
-Requires PHP: 7.4
+Tags: debug, toolbox, WP_DEBUG, SAVEQUERIES, cron jobs
 Requires CP: 1.7
-Tested up to PHP: 8.4.1
-Stable tag: 1.1.35
+Tested up to: 6.8
+Requires at least:4.9
+Requires PHP: 7.4
+Tested up to PHP: 8.4.5
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,33 +14,46 @@ Essential toolbox to debug a WordPress installation.
 
 == Description ==
 
-Debug your WordPress installation with this toolbox.
+<code>atec Debug</code> is a lightweight developer toolbox to help debug your WordPress site.
 
-- Display the /wp-content/debug.log in the WordPress admin bar – for easy debugging.
-- Easily set WP_DEBUG, WP_DEBUG_DISPLAY, WP_DEBUG_LOG and more.
-- Adjust the WP_MEMORY_LIMIT value and enable WP_AUTO_UPDATE_CORE.
-- Set SAVEQUERIES and display a list of all database queries.
-- Show all corn jobs and selectively start or delete them.
-- List all included .php files.
-- Read and parse the /wp-config.php file.
+Features include:
+* View <code>/wp-content/debug.log</code> directly from the admin bar
+* Toggle WP constants like <code>WP_DEBUG</code>, <code>WP_DEBUG_LOG</code>, <code>SAVEQUERIES</code>, and <code>WP_AUTO_UPDATE_CORE</code>
+* View and trigger WordPress cron jobs
+* Parse and edit <code>wp-config.php</code> values like <code>WP_MEMORY_LIMIT</code>
+* Show all database queries (when <code>SAVEQUERIES</code> is enabled)
+* List all included PHP files
+* Read and parse the /wp-config.php file.
 
-=== Specifications ===
+This plugin is ideal for development and debugging in real-time, without editing files manually.
 
-Size: only 116 KB
-CPU footprint (idle): <5 ms.
+== Specifications ===
 
-== 3rd party as a service ==
+* CPU footprint (idle): <5 ms.
+* Reads and parses <code>wp-config.php</code> and debug.log
 
-Once, when activating the plugin, an integrity check is requested from our server (https://atecplugins.com/) – if you give your permission.
+== Third-Party Services ==
+
+= Integrity check =
+
+Once, when activating the plugin, an integrity check is requested from our server – if you give your permission.
+Source: https://atecplugins.com/
 Privacy policy: https://atecplugins.com/privacy-policy/
 
 == Installation ==
 
-1. Upload the plugin folder to the `/wp-content/plugins/` directory or through the `Plugins` menu.
-2. Activate the plugin through the `Plugins` menu in WordPress.
-3. Click "atec Debug" link in admin menu bar.
+1. Upload the plugin to <code>/wp-content/plugins/</code> or install via the WP admin panel.  
+2. Activate the plugin from the Plugins menu.
+3. Select "atec Debug" link in admin menu bar.
 
 == Frequently Asked Questions ==
+
+= Can I edit wp-config.php from the plugin? =
+You can read and view constants, and enable or disable common ones. Direct editing of arbitrary constants is not supported.
+
+= Will this work on live sites? =
+Yes, but it is meant for development or controlled environments.
+Enabling WP_DEBUG can slow down your site. Avoid using it on production unless necessary.
 
 == Screenshots ==
 
@@ -56,8 +69,41 @@ Privacy policy: https://atecplugins.com/privacy-policy/
 
 == Changelog ==
 
-= 1.1.35 [2025.03.28] =
-* class:: fix
+= 1.2.0 [2025.06.15] =
+* AWF NextStep
+
+= 1.1.60 [2025.06.15] =
+* Framework change
+
+= 1.1.59 [2025.05.30] =
+* AWF update
+
+= 1.1.45 [2025.05.29] =
+* Framework: New DASHBOARD, removed WIDGET
+
+= 1.1.44 [2025.05.23] =
+* Framework testing
+
+= 1.1.43 [2025.05.15] =
+* new autoloader
+
+= 1.1.42 [2025.05.03] =
+* 	INIT::maybe_load_assets(__DIR__, \'atec_wpdp\');
+
+= 1.1.41 [2025.04.30] =
+* AWF now fully namespaced
+
+= 1.1.39 [2025.04.23] =
+* NAMESPACE implemented
+
+= 1.1.38 [2025.04.12] =
+* Added error_reporting(E_ALL & ~E_DEPRECATED);
+
+= 1.1.37 [2025.04.06] =
+* Framework change
+
+= 1.1.36 [2025.04.03] =
+* Log optimizer
 
 = 1.1.34 [2025.03.16] =
 * New style.css and check.css
@@ -113,12 +159,6 @@ Privacy policy: https://atecplugins.com/privacy-policy/
 = 1.1.17 [2024.12.24] =
 * Fixed style sheet
 
-= 1.1.16 [2024.12.21] =
-* Clean up
-
-= 1.1.15 [2024.12.21] =
-* Clean up
-
 = 1.1.14 [2024.12.21] =
 * New styles, cleaned up .svg
 
@@ -137,9 +177,6 @@ Privacy policy: https://atecplugins.com/privacy-policy/
 = 1.1.9 [2024.12.12] =
 * Toogle admin bar – improved
 
-= 1.1.8 [2024.12.07] =
-* Toogle admin bar display
-
 = 1.1.7 [2024.11.27] =
 * Improved plugin activation routine
 
@@ -154,11 +191,6 @@ Privacy policy: https://atecplugins.com/privacy-policy/
 
 = 1.1.3 [2024.11.02] =
 * wp-memory
-
-= 1.1.2 [2024.10.24] =
-* wp_config
-
-= 1.1.0 [2024.06.27] =
 * wp_config
 
 = 1.0.9 [2024.06.26] =
@@ -171,9 +203,6 @@ Privacy policy: https://atecplugins.com/privacy-policy/
 * text highlighting
 
 = 1.0.5 [2024.03.27] =
-* bug fix
-
-= 1.0.4 [2024.03.27] =
 * bug fix, new grid style
 
 = 1.0.3 [2024.03.27] =
