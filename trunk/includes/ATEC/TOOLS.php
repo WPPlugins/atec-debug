@@ -225,14 +225,18 @@ public static function progress(): void { ob_start(); self::flush(); }
 
 public static function flush(): void
 {
-	while (ob_get_level() > 0)
+	while (true)
 	{
+		if (ob_get_level() <= 0) break;
+
 		$status = ob_get_status();
-		if (!empty($status['name']) && str_contains($status['name'], 'gzhandler')) { break; }	// gzhandler buffers often trigger: "Failed to send buffer of zlib output compression"
-		@ob_end_flush();
+		if (!empty($status['name']) && str_contains($status['name'], 'gzhandler')) break;
+
+		if (!@ob_end_flush()) break;
 	}
 	@flush();
 }
+
 
 // PROGRESS AREA START
 
@@ -671,7 +675,6 @@ public static function safe_redirect($una, $action=null, $nav=null, $args = []):
 public static function redirect($una, $action=null, $nav=null, $args = []): void
 {
 	self::reg_inline_script('redirec', 'window.location.assign("'.INIT::build_url($una, $action, $nav, $args).'");');
-	self::flush();
 }
 
 public static function clean_request_bool($key) : bool

@@ -109,14 +109,11 @@ private static function plugin_div($p)
 			break;
 			
 		case 'banner':
-			$active = INIT::get_settings('wpbn', 'enabled');
-			self::group_badge('Banner', $active, $p->slug);
+			self::group_badge('Banner', INIT::get_settings('wpbn', 'enabled'), $p->slug);
 			break;
 			
 		case 'bunny':
-			$settings = INIT::get_settings('wpbu');
-			$active = ($atec_WPBU_settings['zone']??'')!== '';
-			self::group_badge('CDN Zone', $active, $p->slug,'Settings');
+			self::group_badge('CDN Zone', INIT::get_settings('wpbu', 'zone') !== '', $p->slug,'Settings');
 			break;
 			
 		case 'cache-apcu':
@@ -135,12 +132,6 @@ private static function plugin_div($p)
 			self::group_badge('Object Cache',defined('ATEC_OC_DRIVER') && ATEC_OC_DRIVER=== 'Redis', $p->slug,'Settings');
 			break;
 			
-		case 'cache-tune':
-			$settings = INIT::get_settings('wpct');
-			$active = INIT::bool($settings['cache'] ?? 0);
-			self::group_badge('Page Cache', $active, $p->slug);
-			break;
-			
 		case 'config':
 			$settings = INIT::get_settings('wpco');
 			$active = !empty($settings);
@@ -148,8 +139,7 @@ private static function plugin_div($p)
 			break;
 			
 		case 'database':
-			$active = INIT::get_settings('wpb','auto_timedout');
-			self::group_badge('Transitions', $active, $p->slug);
+			self::group_badge('Transitions', INIT::get_settings('wpb','auto_timedout'), $p->slug);
 			break;
 
 		case 'debug':
@@ -164,9 +154,7 @@ private static function plugin_div($p)
 			break;
 			
 		case 'developer':
-			$settings = INIT::get_settings('wpdv');
-			$active = INIT::bool($settings['console'] ?? 0);
-			self::group_badge('Console', $active, $p->slug, '', true);
+			self::group_badge('Console', INIT::get_settings('wpdv', 'console'), $p->slug, '', true);
 			break;
 			
 		case 'svg':
@@ -175,9 +163,7 @@ private static function plugin_div($p)
 			break;
 	
 		case 'hook-inspector':
-			$settings = INIT::get_settings('wphi');
-			$active = INIT::bool($settings['enabled'] ?? 0);
-			self::group_badge('Logging', $active, $p->slug,'',true);
+			self::group_badge('Logging', INIT::get_settings('wphi', 'enabled'), $p->slug,'',true);
 			break;
 			
 		case 'limit-login':
@@ -186,28 +172,21 @@ private static function plugin_div($p)
 			break;
 			
 		case 'login-url':
-			$settings = INIT::get_settings('wplu');
-			$active = ($settings['url']??'')!== '';
-			self::group_badge('Custom URL', $active, $p->slug,'Settings');
+			self::group_badge('Custom URL', INIT::get_settings('wplu', 'url') !== '', $p->slug,'Settings');
 			break;
 			
 		case 'maintenance-mode':
-			$active = INIT::get_settings('wpmtm', 'enabled');
-			self::group_badge('Maintenance', $active, $p->slug);
+			self::group_badge('Maintenance', INIT::get_settings('wpmtm', 'enabled'), $p->slug);
 			break;
 			
 		case 'mega-cache':
-			$settings = INIT::get_settings('wpmc');
-			$active = INIT::bool($settings['cache'] ?? 0);
-			self::group_badge('Page Cache', $active, $p->slug,'Settings');
+			self::group_badge('Page Cache', INIT::get_settings('wpmc', 'cache'), $p->slug,'Settings');
 			break;
 			
 		case 'profiler':
 			$settings = INIT::get_settings('wppr');
-			$processes = INIT::bool($settings['processes'] ?? 0);
-			$pages = INIT::bool($settings['pages'] ?? 0);
-			self::group_badge('Profiler',$processes, $p->slug,'Processes',true);
-			self::group_badge('PP Profiler',$pages, $p->slug,'Pages',true);
+			self::group_badge('Profiler',INIT::bool($settings['processes'] ?? 0), $p->slug,'Processes',true);
+			self::group_badge('PP Profiler',INIT::bool($settings['pages'] ?? 0), $p->slug,'Pages',true);
 			break;
 			
 		case 'stats':
@@ -225,8 +204,7 @@ private static function plugin_div($p)
 			break;
 			
 		case 'webp':
-			$active = INIT::get_settings('wpwp','enabled');
-			self::group_badge('Conversion', $active, $p->slug);
+			self::group_badge('Conversion', INIT::get_settings('wpwp','enabled'), $p->slug);
 			break;
 			
 		default:

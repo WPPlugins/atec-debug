@@ -18,7 +18,7 @@ return function($una, $status, $debug_WP_, $custom_log, $debug_path)
 		foreach ($debug_WP_ as $key)
 		{
 			$disabled= $key== 'WP_DEBUG_LOG' && $custom_log;
-			CHECK::checkbox_button_div($una, $key.'&set= '.(int)!$status[$key], '', str_replace('WP_', '', $key), $status[$key], $disabled);
+			CHECK::checkbox_button_div($una, $key.'&set='.(int)!$status[$key], '', str_replace('WP_', '', $key), $status[$key], $disabled);
 		}
 
 		if ((WP_DEBUG_LOG || $status['WP_DEBUG_LOG'] || $custom_log) && $una->action!== 'editLog') TOOLS::button($una, 'editLog', '', '#edit');
