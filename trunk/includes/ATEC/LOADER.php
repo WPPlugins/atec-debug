@@ -73,8 +73,7 @@ public static function autoload($class)
 		preg_match('#'.preg_quote($wp_plugin_dir, '#').'/([^/]+)#', $caller_path, $match);
 		if (isset($match[1]))
 		{
-			$plugin = $match[1];
-			$local_path = self::normalize_path($wp_plugin_dir . '/' . $plugin . '/includes/ATEC/' . $relative_class. '.php');
+			$local_path = self::normalize_path($wp_plugin_dir . '/' . $match[1] . '/includes/ATEC/' . $relative_class. '.php');
 			if (file_exists($local_path)) 
 			{
 				require $local_path;
