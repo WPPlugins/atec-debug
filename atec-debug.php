@@ -3,7 +3,7 @@
 * Plugin Name:  atec Debug
 * Plugin URI: https://atecplugins.com/
 * Description: Essential toolbox to debug a WordPress installation.
-* Version: 1.2.6
+* Version: 1.2.7
 * Requires at least:4.9
 * Tested up to: 6.8
 * Tested up to PHP: 8.4.2
@@ -21,7 +21,7 @@ if (!defined('ATEC_LOADER')) require __DIR__ . '/includes/ATEC/LOADER.php';
 
 use ATEC\INIT;
 
-INIT::set_version('wpd', '1.2.6');
+INIT::set_version('wpd', '1.2.7');
 
 if (INIT::is_real_admin()) 
 {

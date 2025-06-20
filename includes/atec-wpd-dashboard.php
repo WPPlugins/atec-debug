@@ -10,7 +10,7 @@ use ATEC\TOOLS;
 	TOOLS::add_nav($una, true, ['#bug Debug', '#database Queries', '#hourglass Cron', '#scroll Includes', '#admin-settings wp-config']);
 	TOOLS::add_nav($una, extension_loaded('xdebug'), '#bug Xdebug');
 
-	if (is_null( $licenseOk = TOOLS::page_header($una,-5) )) return;
+	if (is_null( $licenseOk = TOOLS::page_header($una,1) )) return;
 
 		MEMORY::memory_usage();
 
