@@ -10,7 +10,7 @@ use ATEC\TOOLS;
 	TOOLS::add_nav($una, true, ['#bug Debug', '#database Queries', '#hourglass Cron', '#scroll Includes', '#admin-settings wp-config']);
 	TOOLS::add_nav($una, extension_loaded('xdebug'), '#bug Xdebug');
 
-	if (is_null( $licenseOk = TOOLS::page_header($una,1) )) return;
+	if (is_null( $license_ok = TOOLS::page_header($una,1) )) return;
 
 		MEMORY::memory_usage();
 
@@ -24,27 +24,27 @@ use ATEC\TOOLS;
 				break;
 				
 			case 'Queries':
-				if (TOOLS::pro_feature($una, '„Queries“ enables SAVEQUERIES to capture and display all database queries on the last page called', false, $licenseOk))
+				if (TOOLS::pro_feature($una, '„Queries“ enables SAVEQUERIES to capture and display all database queries on the last page called', false, $license_ok))
 					TOOLS::lazy_require_class(__DIR__, 'atec-wpd-queries-pro.php', 'ATEC_WPD\\Queries', $una, $status);
 					break;
 					
 			case 'Cron':
-				if (TOOLS::pro_feature($una, '”Cron“ lists all cron jobs with the option to selective delete', false, $licenseOk))
+				if (TOOLS::pro_feature($una, '”Cron“ lists all cron jobs with the option to selective delete', false, $license_ok))
 					TOOLS::lazy_require_class(__DIR__, 'atec-wpd-cron-pro.php', 'ATEC_WPD\\Cron', $una);
 					break;
 					
 			case 'Includes':
-				if (TOOLS::pro_feature($una, '„Included“ lists all php scripts included on current page', false, $licenseOk))
+				if (TOOLS::pro_feature($una, '„Included“ lists all php scripts included on current page', false, $license_ok))
 					TOOLS::lazy_require_class(__DIR__, 'atec-wpd-includes-pro.php', 'ATEC_WPD\\Includes');
 				break;
 				
 			case 'Xdebug':
-				if (TOOLS::pro_feature($una, '„Xdebug“ shows all information about the Xdebug extension', false, $licenseOk))
+				if (TOOLS::pro_feature($una, '„Xdebug“ shows all information about the Xdebug extension', false, $license_ok))
 					TOOLS::lazy_require_class(__DIR__, 'atec-wpd-Xdebug-pro.php', 'ATEC_WPD\\Xdebug');
 				break;
 				
 			case 'wp_config':
-				if (TOOLS::pro_feature($una, '„WP-Config“ shows the content of the wordpress wp-config.php file', false, $licenseOk))
+				if (TOOLS::pro_feature($una, '„WP-Config“ shows the content of the wordpress wp-config.php file', false, $license_ok))
 					TOOLS::lazy_require_class(__DIR__, 'atec-parse-WP-config-pro.php', '\ATEC_WP_CONFIG\\Render', true);
 				break;
 		}
