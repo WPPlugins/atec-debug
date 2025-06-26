@@ -6,7 +6,7 @@ Tested up to: 6.8
 Requires at least:4.9
 Requires PHP: 7.4
 Tested up to PHP: 8.4.5
-Stable tag: 1.2.8
+Stable tag: 1.2.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,7 +29,6 @@ This plugin is ideal for development and debugging in real-time, without editing
 
 == Specifications ===
 
-* CPU footprint (idle): <5 ms.
 * Reads and parses <code>wp-config.php</code> and debug.log
 
 == Third-Party Services ==
@@ -68,6 +67,12 @@ Enabling WP_DEBUG can slow down your site. Avoid using it on production unless n
 9. Config file (wp_config.php)
 
 == Changelog ==
+
+= 1.2.10 [2025.06.26] =
+* Framework change: Removed mixed ...$args
+
+= 1.2.9 [2025.06.26] =
+* Framework change, admin_debug_all()
 
 = 1.2.8 [2025.06.24] =
 * Framework change | License check improved

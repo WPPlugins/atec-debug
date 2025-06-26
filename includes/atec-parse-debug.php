@@ -20,6 +20,7 @@ return function($debug_path=null)
 			$entries = [];
 			foreach ($lines as $line)
 			{
+				if (str_contains($line,'brizy')) continue;
 				$clean 	= preg_replace('/^\[[^\]]+\]\s*/', '', $line); // Strip timestamp
 				$clean 	= str_replace(['PHP Parse error:', 'PHP Fatal error:', 'PHP Warning:'],['Parse:', 'Fatal:', 'Warning:'], $clean);
 				$clean = preg_replace('/email_sent_already\s*\|\s*A recovery link was already sent .*? Please wait .*? before requesting a new email\./i', 'email_sent_already | Recovery link already sent.', $clean);
