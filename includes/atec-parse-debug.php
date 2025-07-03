@@ -42,26 +42,28 @@ return function($debug_path=null)
 			}
 
 			echo
-			'<div class="atec-code" id="debug" style="display: none; font-size: 1em; line-height: 1.6em;">';
+			'<div class="atec-code" id="debug">';
 				foreach ($output as $line)
 				{
 					$class = match (true) {
-						str_contains($line, 'Fatal'), str_contains($line, 'Critical') => 'wpd-error',
-						str_contains($line, 'Warning') => 'wpd-warning',
-						str_contains($line, 'Deprecated') => 'wpd-deprecated',
+						TOOLS::stri_contains($line, 'Fatal'), 
+						TOOLS::stri_contains($line, 'Exeception') => 'wpd-error',
+						TOOLS::stri_contains($line, 'Critical') => 'wpd-error',
+						TOOLS::stri_contains($line, 'Warning') => 'wpd-warning',
+						TOOLS::stri_contains($line, 'Deprecated') => 'wpd-deprecated',
 						default => ''
 					};
 
-					echo '<div'.esc_attr($class ? ' class="'.$class.'"' : '').'>'.esc_html($line).'</div>';
+					echo '<div'.($class ? ' class="'.esc_attr($class).'"' : '').'>'.esc_html($line).'</div>';
 				}
 			echo
 			'</div>';
 			
-			TOOLS::reg_inline_script('wpd_parseDebug', 'parseDebugOptimized();', true);
-			TOOLS::reg_inline_style('wpd_parseDebug',
-			'.wpd-error { color: rgb(180, 0, 0); }
-			.wpd-warning { color: rgb(200, 80, 0); }
-			.wpd-deprecated { color: darkgrey; }');
+			TOOLS::reg_inline_style('wpd_parseDebug','
+				.wpd-error { color: rgb(220, 0, 0); }
+				.wpd-warning { color: rgb(200, 80, 0); }
+				.wpd-deprecated { color: darkgrey; }
+			');
 		}
 	}
 	else TOOLS::msg('info', 'No debug data');

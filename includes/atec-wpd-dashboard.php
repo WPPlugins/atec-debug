@@ -3,6 +3,7 @@ defined('ABSPATH') || exit;
 
 use ATEC\MEMORY;
 use ATEC\TOOLS;
+use ATEC\CONFIG;
 
 (function() {
 	
@@ -14,8 +15,7 @@ use ATEC\TOOLS;
 
 		MEMORY::memory_usage();
 
-		require __DIR__.'/atec-edit-WP-config.php';
-		\ATEC_WP_CONFIG\Edit::init($una, $status, $memlimit, $debug_WP_, $custom_log, $debug_path);
+		CONFIG::init($una, $status, $memlimit, $debug_WP_, $custom_log, $debug_path);
 		
 		switch ($una->nav)
 		{
@@ -45,7 +45,7 @@ use ATEC\TOOLS;
 				
 			case 'wp_config':
 				if (TOOLS::pro_feature($una, '„WP-Config“ shows the content of the wordpress wp-config.php file', false, $license_ok))
-					TOOLS::lazy_require_class(__DIR__, 'atec-parse-WP-config-pro.php', '\ATEC_WP_CONFIG\\Render', true);
+					CONFIG::render(false);
 				break;
 		}
 
