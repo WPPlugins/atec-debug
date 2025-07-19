@@ -24,7 +24,7 @@ use ATEC\CONFIG;
 				break;
 				
 			case 'Queries':
-				if (TOOLS::pro_feature($una, '„Queries“ enables SAVEQUERIES to capture and display all database queries on the last page called', false, $license_ok))
+				if (TOOLS::pro_feature($una, '‘Queries’ enables SAVEQUERIES to capture and display all database queries on the last page called', false, $license_ok))
 					TOOLS::lazy_require_class(__DIR__, 'atec-wpd-queries-pro.php', 'ATEC_WPD\\Queries', $una, $status);
 					break;
 					
@@ -34,17 +34,17 @@ use ATEC\CONFIG;
 					break;
 					
 			case 'Includes':
-				if (TOOLS::pro_feature($una, '„Included“ lists all php scripts included on current page', false, $license_ok))
+				if (TOOLS::pro_feature($una, '‘Included’ lists all php scripts included on current page', false, $license_ok))
 					TOOLS::lazy_require_class(__DIR__, 'atec-wpd-includes-pro.php', 'ATEC_WPD\\Includes');
 				break;
 				
 			case 'Xdebug':
-				if (TOOLS::pro_feature($una, '„Xdebug“ shows all information about the Xdebug extension', false, $license_ok))
+				if (TOOLS::pro_feature($una, '‘Xdebug’ shows all information about the Xdebug extension', false, $license_ok))
 					TOOLS::lazy_require_class(__DIR__, 'atec-wpd-Xdebug-pro.php', 'ATEC_WPD\\Xdebug');
 				break;
 				
 			case 'wp_config':
-				if (TOOLS::pro_feature($una, '„WP-Config“ shows the content of the wordpress wp-config.php file', false, $license_ok))
+				if (TOOLS::pro_feature($una, '‘WP-Config’ shows the content of the wordpress wp-config.php file', false, $license_ok))
 					CONFIG::render(false);
 				break;
 		}
