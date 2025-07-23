@@ -452,11 +452,11 @@ public static function pro_only($una, $break=false): void
 
 public static function pro_missing($class= ''): void
 {
-	if ($class!== '' && class_exists($class)) return;
-	echo  '
-	<div class="atec-badge atec-dilb" style="background: #fff0f0;">
+	if ($class !== '' && class_exists($class)) return;
+	echo
+	'<div class="atec-badge atec-dilb" style="background: #fff0f0;">
 		<div class="atec-dilb" style="width:20px; margin-right:5px;">'; self::dash_span('dismiss'); echo '</div>
-		<div class="atec-dilb atec-vam">A required class-file is missing – please ';
+		<div class="atec-dilb atec-vam">A required class-file ('.esc_html($class).') is missing – please ';
 		if (is_plugin_active('atec-deploy/atec-deploy.php')) echo 'use <a href="', esc_url(admin_url().'admin.php?page= atec_wpdp'), '">';
 		else echo 'download/activate <a href="https://atecplugins.com/WP-Plugins/atec-deploy.zip">';
 		echo 'atec-deploy</a> to install the ‘PRO’ version of this plugin.
