@@ -32,7 +32,7 @@ private static function normalize_path($path)
 private static function get_plugin_base_root($path)
 {
 	$path = self::normalize_path($path);
-	return preg_replace('#/includes/ATEC/.*$#', '', $path);
+	return dirname(preg_replace('#/includes/ATEC/.*$#', '', $path));
 }
 
 public static function autoload($class)
