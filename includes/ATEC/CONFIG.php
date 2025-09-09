@@ -345,7 +345,7 @@ public static function init(&$una, &$status, &$memlimit, &$debug_WP_, &$custom_l
 				}
 				else
 				{
-					if (!valid_path($newLog))
+					if (!self::valid_path($newLog))
 					{
 						$una->action_msg= 'Invalid path – reseted to default';
 						$subst= 'true';

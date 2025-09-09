@@ -6,7 +6,7 @@ Tested up to: 6.8
 Requires at least:4.9
 Requires PHP: 7.4
 Tested up to PHP: 8.4.5
-Stable tag: 1.2.23
+Stable tag: 1.2.24
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -67,6 +67,9 @@ Enabling WP_DEBUG can slow down your site. Avoid using it on production unless n
 9. Config file (wp_config.php)
 
 == Changelog ==
+
+= 1.2.24 [2025.09.09] =
+* Fixed get_plugin_base_root on WIN
 
 = 1.2.23 [2025.08.28] =
 * Added path check to debug.log
