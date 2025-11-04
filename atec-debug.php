@@ -3,10 +3,10 @@
 * Plugin Name:  atec Debug
 * Plugin URI: https://atecplugins.com/
 * Description: Essential toolbox to debug a WordPress installation.
-* Version: 1.2.25
+* Version: 1.2.26
 * Requires at least: 4.9
 * Tested up to: 6.8
-* Tested up to PHP: 8.4.2
+* Tested up to PHP: 8.4.12
 * Requires PHP: 7.4
 * Requires CP: 1.7
 * Premium URI: https://atecplugins.com
@@ -21,7 +21,7 @@ if (!defined('ATEC_LOADER')) require __DIR__ . '/includes/ATEC/LOADER.php';
 
 use ATEC\INIT;
 
-INIT::set_version('wpd', '1.2.25');
+INIT::set_version('wpd', '1.2.26');
 
 if (INIT::is_real_admin()) 
 {
@@ -60,4 +60,12 @@ if (INIT::is_real_admin())
 
 	});
 }
+
+// Silence the "Translation loading ... triggered too early" noise.
+add_filter('doing_it_wrong_trigger_error',
+	function ( $trigger, $function, $message, $version ) {
+		// Only silence this specific translation warning.
+		if ( false !== strpos( $message, 'Translation loading for the' ) ) return false; // don't trigger PHP notice
+		return $trigger;
+	}, 10, 4);
 ?>

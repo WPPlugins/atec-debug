@@ -21,6 +21,7 @@ return function($debug_path=null)
 			foreach ($lines as $line)
 			{
 				if (str_contains($line,'brizy')) continue;
+				if (str_contains($line,'_load_textdomain_just_in_time')) continue;
 				$clean 	= preg_replace('/^\[[^\]]+\]\s*/', '', $line); // Strip timestamp
 				$clean 	= str_replace(['PHP Parse error:', 'PHP Fatal error:', 'PHP Warning:'],['Parse:', 'Fatal:', 'Warning:'], $clean);
 				$clean = preg_replace('/email_sent_already\s*\|\s*A recovery link was already sent .*? Please wait .*? before requesting a new email\./i', 'email_sent_already | Recovery link already sent.', $clean);
@@ -43,6 +44,7 @@ return function($debug_path=null)
 
 			echo
 			'<div class="atec-code" id="debug">';
+			
 				foreach ($output as $line)
 				{
 					$class = match (true) {
@@ -53,9 +55,11 @@ return function($debug_path=null)
 						TOOLS::stri_contains($line, 'Deprecated') => 'wpd-deprecated',
 						default => ''
 					};
-
 					echo '<div'.($class ? ' class="'.esc_attr($class).'"' : '').'>'.esc_html($line).'</div>';
 				}
+				
+				if (empty($output)) TOOLS::p('Log file is empty');
+
 			echo
 			'</div>';
 			

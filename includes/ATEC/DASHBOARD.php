@@ -332,12 +332,12 @@ public static function init($plugin)
 	$una = TOOLS::una(__DIR__);
 
 	$integrity = TOOLS::clean_request('integrity', 'atec_group_nonce');
-	if ($integrity!== '')
+	if ($integrity !== '')
 	{
-		$integrity = INIT::bool($integrity);
-		$integrityString= 'Thank you. Connection to atecplugins.com is '.($integrity== 'true'?'active':'disabled');
-		if ($integrity) INIT::integrity_check($plugin);
-		update_option('atec_allow_integrity_check', $integrity);
+		$integrity_bool = $integrity === 'true';
+		$integrityString= 'Thank you. Connection to atecplugins.com is '.($integrity_bool ? 'active' : 'disabled');
+		if ($integrity_bool) INIT::integrity_check($plugin);
+		update_option('atec_allow_integrity_check', $integrity_bool ? true : 'false');
 	}
 	else $integrityString = '';
 
@@ -381,7 +381,7 @@ public static function init($plugin)
 					'</h3>',
 				'</div>';
 
-				if ($integrityString!== '') { echo '<div class="atec-db atec-center atec-mb-10">'; TOOLS::msg($integrity,$integrityString); echo '</div>'; }
+				if ($integrityString!== '') { echo '<div class="atec-db atec-center atec-mb-10">'; TOOLS::msg($integrity_bool,$integrityString); echo '</div>'; }
 
 				if ($show_active)
 				{
