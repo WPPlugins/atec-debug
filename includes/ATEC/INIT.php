@@ -12,8 +12,8 @@ defined('ABSPATH') || exit;
 // ===== Static Toolbox Class =====
 final class INIT {
 
-static $require_install = [ 'wpc', 'wpca', 'wpcm', 'wpcr', 'wpds', 'wpf', 'wpfm', 'wpht', 'wppp', 'wps', 'wpmcl', 'wpsh', 'wpwp' ];
-static $skip_load_check = ['wp4t', 'wpau', 'wpcom', 'wpds', 'wpht', 'wpdpp', 'wpl', 'wpll', 'wplu', 'wpmcl', 'wpmin', 'wpocb', 'wppp', 'wps', 'wpsi', 'wpsmc', 'wpsr', 'wpsv', 'wpta', 'wpu'];
+static $require_install = [ 'wpc', 'wpca', 'wpcm', 'wpcr', 'wpds', 'wpf', 'wpfm', 'wpht', 'wpil', 'wpmcl', 'wppp', 'wprbt', 'wps', 'wpwp' ];
+static $skip_load_check = [ 'wp4t', 'wpau', 'wpav', 'wpbl', 'wpcom', 'wpcro', 'wpds', 'wphc', 'wpht', 'wpil', 'wpdpp', 'wpl', 'wpll', 'wplu', 'wpmcl', 'wpmin', 'wpocb', 'wppo', 'wppp', 'wps', 'wpur', 'wprbt', 'wpsi', 'wpsr', 'wpsmc', 'wpsv', 'wpta', 'wpu', 'wpwf', 'wpwi' ];
 static $admin_styles_loaded = false;
 static $allowed_admin_tags = 
 	[	
@@ -143,7 +143,7 @@ public static function site_host(): string
 public static function site_url_path(): string
 {
 	static $cached = null;
-	if ($cached === null) $cached = rtrim(wp_parse_url(self::site_url(),PHP_URL_PATH), '/');
+	if ($cached === null) $cached = rtrim((string) (wp_parse_url(self::site_url(), PHP_URL_PATH) ?? ''), '/');
 	return $cached;
 }
 
@@ -242,7 +242,6 @@ public static function _SERVER($key, $default = '')
 
 public static function _POST($key, $is_code=false)
 {
-//	if (isset($_POST[$key])) return sanitize_textarea_field(wp_unslash($_POST[$key]));	// phpcs:ignore
 	if (isset($_POST[$key])) $str = wp_unslash($_POST[$key]);	// phpcs:ignore
 	else $str = '';
 	return $is_code ? $str : sanitize_textarea_field($str);
@@ -402,8 +401,7 @@ public static function maybe_register_settings($dir, $slug, $noNav = false, $cus
 
 public static function integrity_check($plugin): void // only on activation or when agreed
 {
-	$integrity_bool = self::bool(get_option('atec_allow_integrity_check',false));
-	if ($integrity_bool)
+	if (self::bool(get_option('atec_allow_integrity_check',false)))
 	{
 		$domain = rawurlencode(get_bloginfo('url'));
 		wp_remote_get("https://atecplugins.com/WP-Plugins/activated.php?plugin={$plugin}&domain={$domain}");
@@ -419,7 +417,6 @@ public static function license_ok()
 	{
 		$cached = get_transient('atec_license_code');
 		if (!$cached) $cached = \ATEC\TOOLS::pro_license();
-
 	}
 	return $cached;
 }
@@ -446,6 +443,9 @@ public static function delete_settings($slug): void
 
 public static function set_version($slug, $version)
 { wp_cache_set("atec_{$slug}_version", $version, 'atec_np'); }
+
+public static function get_version($slug)
+{ wp_cache_get("atec_{$slug}_version", 'atec_np'); }
 
 // PLUGINS
 
@@ -519,9 +519,11 @@ public static function current_user_can($role): bool
 		$cached = 
 			[	
 				'admin'	=> current_user_can('manage_options'),
+				'network'	=> !is_multisite() || is_super_admin() || self::is_cli(),	// Single-Site or Super Admin (or WP-CLI)
 				'editor'	=> current_user_can('edit_posts') || current_user_can('edit_pages'),
 				'user'	=> current_user_can('edit_user'),
 				'theme'	=> current_user_can('edit_theme_options'),
+				'update_plugins'	=> current_user_can('update_plugins'),
 			];
 	}
 
@@ -548,7 +550,7 @@ public static function menu($dir, $slug, $title, $css=[], $js=[]): bool
 	
 	static $style_loaded = null;
 	static $atec_group_active = null;
-	static $single_slug = ['wpmc'];
+	static $single_slug = ['wpbd', 'wpmc'];
 
 	$single = in_array($slug, $single_slug);
 	$menu_slug = 'atec_'.$slug;
@@ -682,22 +684,27 @@ public static function admin_notice($slug, $type= '', $msg= ''): void
 		<button type="button" class="notice-dismiss" aria-label="Dismiss this notice" data-slug="' . esc_attr($slug) . '" data-id="' . esc_attr($id) . '"></button>
 	</div>';
 
-	add_action('admin_footer', function() 
+	static $admin_footer_loaded = null;
+	if (!$admin_footer_loaded)
 	{
-		$id = 'atec-admin-footer';
-		wp_register_script($id, false, ['jquery'], '1.0.0', true);
-		wp_enqueue_script($id);
-		wp_add_inline_script($id, '
-			jQuery(document).on("click", ".notice-dismiss", function() 
-			{
-				const id = jQuery(this).parent().attr("id");
-				jQuery.ajax({ 
-					url: ajaxurl, type: "POST", data: {action: "atec_admin_notice_dismiss", slug: jQuery(this).data("slug"), id: id },
-					success: function(response) { if (response.success) jQuery("#"+id).slideUp(); }
+		$admin_footer_loaded = true;
+		add_action('admin_footer', function() 
+		{
+			$id = 'atec-admin-footer';
+			wp_register_script($id, false, ['jquery'], '1.0.0', true);
+			wp_enqueue_script($id);
+			wp_add_inline_script($id, '
+				jQuery(document).on("click", ".notice-dismiss", function() 
+				{
+					const id = jQuery(this).parent().attr("id");
+					jQuery.ajax({ 
+						url: ajaxurl, type: "POST", data: {action: "atec_admin_notice_dismiss", slug: jQuery(this).data("slug"), id: id },
+						success: function(response) { if (response.success) jQuery("#"+id).slideUp(); }
+					});
 				});
-			});
-		');
-	}, 10 ,0);
+			');
+		}, 10 ,0);
+	}
 }
 
 public static function dismiss_notice()

@@ -3,13 +3,13 @@
 * Plugin Name:  atec Debug
 * Plugin URI: https://atecplugins.com/
 * Description: Essential toolbox to debug a WordPress installation.
-* Version: 1.2.26
+* Version: 1.2.41
 * Requires at least: 4.9
-* Tested up to: 6.8
-* Tested up to PHP: 8.4.12
-* Requires PHP: 7.4
+* Tested up to: 7.2
 * Requires CP: 1.7
-* Premium URI: https://atecplugins.com
+* Requires PHP: 7.4
+* Tested up to PHP: 8.5
+* Premium URI:  https://atecplugins.com
 * Author: Chris Ahrweiler ℅ atecplugins.com
 * Author URI: https://atec-systems.com/
 * License: GPL2
@@ -17,15 +17,15 @@
 */
 
 defined('ABSPATH') || exit;
-if (!defined('ATEC_LOADER')) require __DIR__ . '/includes/ATEC/LOADER.php';
+defined('ATEC_LOADER') || require __DIR__ . '/includes/ATEC/LOADER.php';
 
 use ATEC\INIT;
 
-INIT::set_version('wpd', '1.2.26');
+INIT::set_version('wpd', '1.2.41');
 
 if (INIT::is_real_admin()) 
 {
-	INIT::register_activation_deactivation_hook(__FILE__, -1);
+	INIT::register_activation_deactivation_hook(__FILE__, 1, 1, 'wpd');
 	add_action('admin_menu', fn() => INIT::menu(__DIR__, 'wpd', 'Debug'));
 	add_action('admin_init', function () 
 	{
@@ -39,7 +39,12 @@ if (INIT::is_real_admin())
 			
 				if (WP_DEBUG) 
 				{
-					$is_new = get_option('atec_wpd_new_error',false);
+					$is_new = false;
+					if (defined('WP_DEBUG_LOG') && WP_DEBUG_LOG)
+					{
+						$mtime = \ATEC\FS::mtime(\ATEC\FS::debug_path());
+						if ($mtime !== false) $is_new = $mtime > (int) get_option('atec_wpd_log_seen', 0);
+					}
 					$title = '<span '.($is_new ? 'style="color:lightcoral;"' : '').'>' . esc_attr($is_new ? 'Errors' : 'Debug'). '</span>';
 					INIT::admin_bar($wp_admin_bar, 'wpd', '', '', '', $title, true);
 				}
@@ -53,19 +58,8 @@ if (INIT::is_real_admin())
 			}, 999);
 		}
 		
-		if (WP_DEBUG && WP_DEBUG_LOG) 
-		{ add_action('wp_error_added', function() { update_option('atec_wpd_new_error', true); }, 10, 2); };
-		
 		if (strpos(INIT::query(), 'atec_wpd&action=admin_bar') !== false) INIT::set_admin_bar_option('wpd');
 
 	});
 }
-
-// Silence the "Translation loading ... triggered too early" noise.
-add_filter('doing_it_wrong_trigger_error',
-	function ( $trigger, $function, $message, $version ) {
-		// Only silence this specific translation warning.
-		if ( false !== strpos( $message, 'Translation loading for the' ) ) return false; // don't trigger PHP notice
-		return $trigger;
-	}, 10, 4);
 ?>

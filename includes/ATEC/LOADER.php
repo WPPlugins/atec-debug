@@ -37,11 +37,15 @@ private static function get_plugin_base_root($path)
 
 public static function autoload($class)
 {
-	$GLOBALS['atec_plugins_globals'] = [
-		'WP_PLUGIN_URL'	=> self::get_plugin_base_root(plugin_dir_url(__FILE__)),
-		'WP_PLUGIN_DIR'	=> self::get_plugin_base_root(plugin_dir_path(__FILE__)),
-	];
-	
+	// One assignment per request: every ATEC plugin shares this LOADER/autoload; the paths are derived from
+	// this file’s location and are identical no matter which plugin first required LOADER.php.
+	if ( empty( $GLOBALS['atec_plugins_globals'] ) ) {
+		$GLOBALS['atec_plugins_globals'] = [
+			'WP_PLUGIN_URL' => self::get_plugin_base_root( plugin_dir_url( __FILE__ ) ),
+			'WP_PLUGIN_DIR' => self::get_plugin_base_root( plugin_dir_path( __FILE__ ) ),
+		];
+	}
+
 	$WP_PLUGIN_DIR = $GLOBALS['atec_plugins_globals']['WP_PLUGIN_DIR'];
 
 	static $loaded = [];
@@ -105,14 +109,19 @@ if (\PHP_VERSION_ID < 80000) @require __DIR__.'/POLYFILL.php';
 
 // Register global AJAX handler for notice dismiss
 if (defined('DOING_AJAX') && DOING_AJAX && isset($_REQUEST['action']) && $_REQUEST['action'] === 'atec_admin_notice_dismiss') 	// phpcs:ignore
-{ add_action('wp_ajax_atec_admin_notice_dismiss', ['ATEC\\INIT', 'dismiss_notice']); }
+{ 
+	add_action('wp_ajax_atec_admin_notice_dismiss', ['ATEC\\INIT', 'dismiss_notice']); 
+}
 else
-{ if (\ATEC\INIT::is_real_admin()) \ATEC\INIT::admin_debug_all(); }
-
-$pro = __DIR__ . '/PRO.php';
-if (file_exists($pro)) {
-    require $pro;
-    if (method_exists('ATEC\\PRO', 'init')) \ATEC\PRO::init();
+{ 
+	if (\ATEC\INIT::is_real_admin()) \ATEC\INIT::admin_debug_all(); 
 }
 
+(function() {
+	$pro = __DIR__ . '/PRO.php';
+	if (file_exists($pro)) {
+		require $pro;
+		if (method_exists('ATEC\\PRO', 'init')) \ATEC\PRO::init();
+	}
+})();
 ?>

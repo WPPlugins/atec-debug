@@ -1,12 +1,13 @@
 === atec Debug ===
 Contributors: DocJoJo
 Tags: debug, toolbox, WP_DEBUG, SAVEQUERIES, cron jobs
+Stable tag: 1.2.41
+
+Requires at least: 4.9
+Tested up to: 7.2
 Requires CP: 1.7
-Tested up to: 6.8
-Requires at least:4.9
 Requires PHP: 7.4
-Tested up to PHP: 8.4.5
-Stable tag: 1.2.26
+Tested up to PHP: 8.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -67,6 +68,51 @@ Enabling WP_DEBUG can slow down your site. Avoid using it on production unless n
 9. Config file (wp_config.php)
 
 == Changelog ==
+
+= 1.2.41 [2026.12.09] =
+* Prep: mark CONFIG::can_write for INIT::current_user_can('network') after 270130
+
+= 1.2.40 [2026.12.08] =
+* Subsite-Admin fix
+
+= 1.2.39 [2026.12.08] =
+* Sec Fix kta1kri & Luca Jungnickel (Fraunhofer FOKUS): memory limit validated, wp-config.php define values safely escaped, writes restricted to super admins on multisite
+
+= 1.2.38 [2026.06.24] =
+* New CPANEL framework class
+
+= 1.2.37 [2026.06.20] =
+* Introduces $instructions
+
+= 1.2.35 [2026.05.29] =
+* Admin bar "Errors" now follows debug log file mtime via atec-wpd-log.php (not wp_error_added)
+
+= 1.2.34 [2026.05.29] =
+* Default debug log uses wp-content/atec-debug-{token}.log (token from AUTH_KEY) instead of debug.log
+* Removed .htaccess rewrite protection for new setups (unguessable log path replaces it; existing blocks are left in place)
+* Auto-migrates WP_DEBUG_LOG true / debug.log to the secure path
+
+= 1.2.33 [2026.05.29] =
+* Filter PHP notices and deprecations from debug.log when WP_DEBUG is enabled (warnings and errors remain)
+* wp-config now writes ATEC_WP_DEBUG_REPORTING; runtime re-applies level after WordPress resets error_reporting
+
+= 1.2.32 [2026.03.23] =
+* Dashboard undefined issue
+
+= 1.2.31 [2026.01.28] =
+* compatible with PHP 7.x
+
+= 1.2.30 [2025.12.09] =
+* WP 6.9 tested
+
+= 1.2.29 [2025.12.06] =
+* Minor fixes
+
+= 1.2.28 [2025.12.02] =
+* WP 6.9 tested
+
+= 1.2.27 [2025.12.02] =
+* WP 6.9 tested
 
 = 1.2.26 [2025.11.04] =
 * SVN cleanup
